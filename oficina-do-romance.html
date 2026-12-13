@@ -1,0 +1,1263 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oficina do romance</title>
+<meta name="claude:search" content="Oficina do romance é um guia interativo, passo a passo, para planejar e escrever um romance, novela ou conto, da ideia à publicação. A pessoa preenche cada etapa (logline, personagens, conflito, mundo, estrutura em batidas, quadro de cenas, manuscrito e revisão) com dicas de manuais de escrita criativa ao lado, e lê a obra num leitor de páginas em PDF, com download do arquivo. Visual de caderno de escritor com barra lateral berinjela e destaques em verde-azulado; também conhecido como planejador de livro, método snowflake, beat sheet.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600&family=Literata:opsz,wght@7..72,400;7..72,500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#16111a);--ink:light-dark(#1d1622,#f1eaf3);--mut:light-dark(#62586a,#b6a9bd);
+--side:light-dark(#2b1433,#1f0e26);--sideink:#f3e9f5;--sidemut:#c7b1cd;
+--acc:light-dark(#0b7f81,#41c6c8);--accbg:light-dark(#e3f4f4,#123334);
+--soft:light-dark(#f6f1f7,#211a27);--line:light-dark(#e4d9e8,#3a2e41);--card:light-dark(#ffffff,#1c1621);
+--plum:light-dark(#2b1433,#e9d7ee);--warn:light-dark(#b2361b,#ff8d6e);
+--serif:"Fraunces",Georgia,serif;--sans:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;--book:"Literata",Georgia,serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);overflow-x:clip}
+h1,h2,h3{font-family:var(--serif);line-height:1.08;margin:0 0 .4em;font-weight:700}
+h1{font-size:clamp(32px,4.6vw,50px)}h2{font-size:clamp(24px,3vw,34px)}h3{font-size:19px;font-weight:600}
+p{margin:0 0 .8em}
+a{color:var(--acc)}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-weight:500}
+button:hover{border-color:var(--acc)}
+button.pri{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
+:root[data-theme=dark] button.pri{color:#06201f}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) button.pri{color:#06201f}}
+button.lnk{border:0;background:none;color:var(--acc);padding:0 6px;min-height:36px}
+button.sm{min-height:36px;padding:0 12px;font-size:14px}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+input,select,textarea{width:100%;font-size:16px;padding:11px 13px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+textarea{resize:vertical;line-height:1.55;min-height:96px}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--acc);border-color:transparent}
+label{display:block;font-weight:600;font-size:15px;margin:0 0 6px}
+.hint{font-size:14px;color:var(--mut);font-weight:400}
+.app{display:grid;grid-template-columns:292px minmax(0,1fr);min-height:100%}
+aside{background:var(--side);color:var(--sideink);padding:22px 16px 40px;position:sticky;top:0;height:100vh;overflow-y:auto}
+aside .marca{font-family:var(--serif);font-size:22px;font-weight:700;color:#fff;text-decoration:none;display:block;margin:0 6px 18px}
+aside .obra{background:rgba(255,255,255,.07);border-radius:12px;padding:12px 12px 14px;margin-bottom:18px}
+aside .obra b{display:block;font-family:var(--serif);font-size:18px;line-height:1.2;margin-bottom:8px}
+.barra{height:8px;border-radius:9px;background:rgba(127,127,127,.25);overflow:hidden}
+.barra i{display:block;height:100%;background:var(--acc);border-radius:9px;transition:width .4s}
+aside .barra i{background:#41c6c8}
+aside .obra small{display:block;margin-top:6px;color:var(--sidemut);font-size:13px}
+aside nav a{display:flex;gap:10px;align-items:center;color:var(--sideink);text-decoration:none;padding:7px 8px;border-radius:8px;font-size:14.5px;line-height:1.3}
+aside nav a:hover{background:rgba(255,255,255,.08)}
+aside nav a.on{background:#41c6c8;color:#0b1f20;font-weight:600}
+aside nav a .ck{flex:none;width:18px;height:18px;border-radius:50%;border:2px solid var(--sidemut);display:grid;place-items:center;font-size:11px}
+aside nav a .ck.ok{background:#41c6c8;border-color:#41c6c8;color:#0b1f20}
+aside nav a.on .ck{border-color:#0b1f20}
+aside nav h4{margin:18px 8px 6px;font-size:13px;color:var(--sidemut);font-weight:600}
+aside .ferr a{font-weight:500}
+main{padding:0 0 80px}
+.top{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:12px max(4vw,16px);border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5}
+.top .st{font-size:13px;color:var(--mut)}
+.menu{display:none}
+.wrap{max-width:1180px;margin:0 auto;padding:28px max(4vw,16px)}
+.band{background:var(--side);color:var(--sideink)}
+.band .hint{color:var(--sidemut)}
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:28px;align-items:center;max-width:1180px;margin:0 auto;padding:clamp(28px,5vw,60px) max(4vw,16px)}
+.hero h1{color:#fff}
+.hero p{font-size:18px;color:#e6d6ea;max-width:34em}
+.mapa{width:100%;height:auto;display:block}
+.mapa text{font-family:var(--sans);font-size:15px;font-weight:600}
+.mapa .sub{font-size:12.5px;font-weight:400}
+.mapa a{cursor:pointer}
+.nova{background:rgba(255,255,255,.08);border-radius:14px;padding:16px;margin-top:18px;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:end}
+.nova label{color:#fff;font-size:14px}
+.nova input,.nova select{background:#fff;color:#1d1622;border:0}
+.nova button{grid-column:1/-1}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.cartao{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.cartao h3{font-size:21px;margin-bottom:6px}
+.cartao .acoes{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.vazio{border:2px dashed var(--line);border-radius:14px;padding:28px;text-align:center;color:var(--mut)}
+.cab{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:14px;color:var(--mut);margin-bottom:10px}
+.chip{display:inline-block;font-size:13px;padding:3px 10px;border-radius:99px;background:var(--accbg);color:var(--acc);font-weight:600}
+.chip.f{background:var(--soft);color:var(--plum);font-weight:500}
+.porque{font-size:18px;max-width:46em;color:var(--mut);margin-bottom:22px}
+.cols{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px;align-items:start}
+.campo{margin-bottom:20px}
+.cont{font-size:13px;color:var(--mut);text-align:right;margin-top:4px}
+.cont.over{color:var(--warn);font-weight:600}
+.ref{font-size:14px;background:var(--soft);border-radius:8px;padding:8px 12px;margin-bottom:8px;color:var(--mut)}
+.ref:empty{display:none}
+.ensina{background:var(--soft);border-radius:16px;padding:20px;position:sticky;top:80px}
+.ensina h3{margin-bottom:12px}
+.dica{padding:12px 0;border-top:1px solid var(--line)}
+.dica:first-of-type{border-top:0;padding-top:0}
+.dica p{margin:0 0 6px}
+.dica .chip{font-size:12px}
+.ex{background:var(--card);border-left:4px solid var(--acc);border-radius:0 10px 10px 0;padding:12px 14px;margin-top:14px;font-family:var(--book);font-size:15.5px}
+.pergs{margin:14px 0 0;padding-left:20px}
+.pergs li{margin-bottom:4px}
+.tarefas{background:var(--accbg);border-radius:14px;padding:16px 18px;margin-bottom:24px}
+.tarefas b{display:block;margin-bottom:6px;color:var(--acc)}
+.tarefas ol{margin:0;padding-left:20px}
+.pe{display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap;margin-top:28px;padding-top:20px;border-top:1px solid var(--line)}
+.ops{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;margin-top:8px}
+.op{border:1px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;text-align:left;min-height:auto;display:block;width:100%;background:var(--card)}
+.op b{display:block;font-size:15px}
+.op span{font-size:13.5px;color:var(--mut);font-weight:400;line-height:1.4;display:block}
+.op.on{border-color:var(--acc);background:var(--accbg)}
+.chk{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line);font-weight:400;margin:0;cursor:pointer}
+.chk input{width:22px;height:22px;flex:none;margin-top:1px;accent-color:var(--acc)}
+.chk small{display:block;color:var(--mut);font-size:13px}
+details.it{border:1px solid var(--line);border-radius:12px;background:var(--card);margin-bottom:10px}
+details.it>summary{list-style:none;cursor:pointer;padding:12px 14px;display:flex;gap:10px;align-items:center;min-height:44px}
+details.it>summary::-webkit-details-marker{display:none}
+details.it>summary b{flex:1;font-weight:600}
+details.it[open]>summary{border-bottom:1px solid var(--line)}
+details.it .in{padding:14px}
+.dois{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}
+.tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 14px}
+.grupo{font-family:var(--serif);font-size:16px;font-weight:600;margin:6px 0 12px;color:var(--plum)}
+.beat{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;padding:16px 0;border-top:1px solid var(--line)}
+.beat .pos{font-size:13px;color:var(--mut)}
+.beat .pos b{display:block;font-family:var(--serif);font-size:17px;color:var(--ink);line-height:1.2;margin-bottom:4px}
+.trilho{position:relative;height:34px;border-radius:8px;background:var(--soft);margin:8px 0 20px;overflow:hidden}
+.trilho span{position:absolute;top:0;bottom:0;background:var(--acc);opacity:.85;border-right:2px solid var(--bg)}
+.trilho em{position:absolute;top:8px;font-style:normal;font-size:12px;color:#fff;font-weight:600;padding-left:6px;white-space:nowrap}
+.quadro{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.col{background:var(--soft);border-radius:14px;padding:12px}
+.col h3{font-size:17px;margin:4px 4px 2px}
+.col .hint{margin:0 4px 10px;font-size:13px}
+.sinal{flex:none;font-size:12px;font-weight:700;border-radius:6px;padding:2px 7px;background:var(--line)}
+.sinal.mais{background:var(--accbg);color:var(--acc)}
+.sinal.menos{background:light-dark(#fde7e1,#3b1d16);color:var(--warn)}
+.manu{display:grid;grid-template-columns:240px minmax(0,1fr);gap:20px;align-items:start}
+.caps a{display:flex;justify-content:space-between;gap:8px;padding:10px 12px;border-radius:10px;text-decoration:none;color:var(--ink);font-size:15px}
+.caps a.on{background:var(--accbg);color:var(--acc);font-weight:600}
+.caps a small{color:var(--mut);font-weight:400}
+.folha{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,4vw,44px)}
+.folha input.tit{font-family:var(--serif);font-size:26px;font-weight:600;border:0;padding:4px 0;background:none;margin-bottom:10px}
+.folha textarea{font-family:var(--book);font-size:18px;line-height:1.8;border:0;padding:0;min-height:60vh;background:none}
+.folha textarea:focus,.folha input:focus{outline:none}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:18px 0 26px}
+.num{background:var(--soft);border-radius:14px;padding:16px}
+.num b{display:block;font-family:var(--serif);font-size:34px;line-height:1.05}
+.num span{font-size:14px;color:var(--mut)}
+.continuar{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--accbg);border-radius:16px;padding:18px 20px;margin-bottom:22px}
+.continuar b{font-family:var(--serif);font-size:21px;display:block}
+.saida{width:100%;min-height:420px;font-family:ui-monospace,Consolas,monospace;font-size:14px}
+.linha{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--side);color:#fff;border-radius:12px;padding:8px 8px 8px 18px;display:flex;gap:10px;align-items:center;z-index:50;box-shadow:0 8px 30px rgba(0,0,0,.25);max-width:calc(100% - 32px)}
+.toast button{background:transparent;color:#41c6c8;border:0}
+.fase-t{font-family:var(--serif);font-size:15px;color:var(--mut);margin-bottom:6px}
+.aviso{font-size:14px;color:var(--mut);margin-top:10px}
+aside nav a.opc{color:var(--sidemut);font-size:13.5px}
+aside nav a.opc em{font-style:normal;font-size:11.5px;border:1px solid rgba(255,255,255,.25);border-radius:6px;padding:0 5px;margin-left:auto}
+aside nav a.opc.on{color:#0b1f20}
+aside nav a.opc.on em{border-color:#0b1f20}
+.leitor{background:light-dark(#d9d4dc,#0e0b10);min-height:calc(100vh - 57px);padding:0 0 40px}
+.barraL{position:sticky;top:57px;z-index:4;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;padding:10px 16px;background:light-dark(#efeaf1,#1c1621);border-bottom:1px solid var(--line)}
+.barraL select{width:auto;min-height:40px;padding:6px 10px}
+.barraL .pg{font-size:14px;color:var(--mut);min-width:120px;text-align:center}
+.paginas{display:flex;flex-direction:column;align-items:center;gap:22px;padding:24px 8px}
+.pag{position:relative;background:#fff;color:#16131a;box-shadow:0 2px 14px rgba(0,0,0,.25);font-family:"Times New Roman",Times,"Liberation Serif",serif;overflow:hidden;flex:none}
+.pag .ln{position:absolute;white-space:nowrap}
+.pag .ln.j{text-align:justify;text-align-last:justify}
+.pag .ln.c{text-align:center}
+.pag .ln .nr{float:right}
+.pag .pnum{position:absolute;left:0;right:0;text-align:center;color:#555}
+.pag .fio{position:absolute;left:30%;right:30%;border-top:1px solid #999}
+@media(max-width:1000px){.cols{grid-template-columns:minmax(0,1fr)}.ensina{position:static}.quadro{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){
+ .app{grid-template-columns:minmax(0,1fr)}
+ aside{position:fixed;inset:0 auto 0 0;width:min(320px,88vw);z-index:40;transform:translateX(-105%);transition:transform .25s;box-shadow:0 0 40px rgba(0,0,0,.4)}
+ body.aberto aside{transform:none}
+ .menu{display:inline-flex;align-items:center;gap:8px}
+ .hero{grid-template-columns:minmax(0,1fr)}
+ .manu{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:600px){.nova,.dois,.tres{grid-template-columns:minmax(0,1fr)}.quadro{grid-template-columns:minmax(0,1fr)}.beat{grid-template-columns:minmax(0,1fr);gap:6px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+ <aside id="lado" aria-label="Etapas da obra"></aside>
+ <main>
+  <div class="top">
+   <button class="menu sm" id="btMenu" aria-controls="lado"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 4h14M2 9h14M2 14h14" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>Etapas</button>
+   <span class="st" id="status">Carregando…</span>
+   <a href="#inicio" class="hint" id="lnkObras">Minhas obras</a>
+  </div>
+  <div id="vista"><div class="wrap"><p>Carregando a oficina…</p></div></div>
+ </main>
+</div>
+<div id="toast" class="toast" hidden></div>
+
+<script>
+{
+const KEY='oficina-romance-v1', KEYATUAL='oficina-romance-atual';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const novoId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const hoje=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const palavras=t=>{const m=String(t||'').trim().match(/\S+/g);return m?m.length:0};
+const fmt=n=>Number(n||0).toLocaleString('pt-BR');
+
+const FONTES={AB:'Assis Brasil',AZ:'Zuckerman',SC:'Save the Cat',SF:'Snowflake'};
+const FONTES_LONGAS={AB:'Luiz Antonio de Assis Brasil, Escrever ficção',AZ:'Albert Zuckerman, Como escrever um romance de sucesso',SC:'Blake Snyder, Save the Cat',SF:'Alexander Meireles da Silva, Como escrever seu primeiro romance (método Snowflake)'};
+
+const FASES=[
+ {id:'ideia',nome:'A ideia',sub:'do que trata e por que importa'},
+ {id:'personagens',nome:'Os personagens',sub:'quem quer o quê, e por quê'},
+ {id:'mundo',nome:'O mundo',sub:'espaço, tempo e voz'},
+ {id:'estrutura',nome:'A estrutura',sub:'do esqueleto às cenas'},
+ {id:'escrita',nome:'A escrita',sub:'início, miolo e final'},
+ {id:'revisao',nome:'Revisão',sub:'reescrever e publicar'}
+];
+
+const GEN_SC=[
+ ['Monstro na casa','Um monstro, um lugar fechado de onde não se foge e um "pecado" que o atraiu.'],
+ ['Velocino de ouro','Uma jornada atrás de um prêmio; o que importa é como o herói muda pelo caminho.'],
+ ['Gênio da lâmpada','Um desejo, feitiço ou maldição vira a vida do herói e ensina uma lição.'],
+ ['Cara com um problema','Uma pessoa comum, de repente, diante de um problema extraordinário.'],
+ ['Rito de passagem','As dores de crescer, de perder ou de mudar; vencer é aceitar.'],
+ ['Amor de amigos','Duas pessoas que se completam: amor, amizade ou parceria improvável.'],
+ ['Investigação','Um mistério cuja resposta revela o lado sombrio da natureza humana.'],
+ ['O tolo triunfante','O subestimado que vence os poderosos que o desprezavam.'],
+ ['Institucionalizado','Um grupo, família ou instituição; o indivíduo decide entrar, fugir ou destruir.'],
+ ['Super-herói','Alguém extraordinário num mundo comum, e o preço de ser diferente.']
+];
+
+const PASSOS=[
+/* ---------- FASE 1 ---------- */
+{id:'genero',fase:'ideia',titulo:'Forma e gênero',
+ porque:'Antes de qualquer coisa, decida o tamanho do projeto e o tipo de história. Isso orienta todas as escolhas seguintes e é a primeira promessa que você faz ao leitor.',
+ tarefas:['Escolha a forma (conto, novela ou romance)','Diga o gênero literário com suas palavras','Escolha o tipo de história mais próximo','Defina uma meta de palavras'],
+ campos:[
+  {k:'forma',l:'Forma',tipo:'select',op:['','Conto','Novela','Romance']},
+  {k:'genero',l:'Gênero literário',tipo:'text',ph:'Ex.: fantasia sombria, drama familiar, policial'},
+  {k:'tipo_sc',l:'Tipo de história',hint:'Os 10 tipos de Save the Cat. Clique no que mais se parece com a sua.',tipo:'gen'},
+  {k:'publico',l:'Para quem você escreve',tipo:'text',ph:'Ex.: jovens adultos que gostam de mistério'},
+  {k:'_meta',l:'Meta de palavras da obra',hint:'Romance: 60 a 100 mil. Novela: 20 a 50 mil. Conto: até 7.500.',tipo:'meta'}
+ ],
+ dicas:[
+  {f:'AB',t:'A novela tem um núcleo de conflito e poucos personagens. O romance trabalha com um tema, em torno do qual giram vários conflitos, cada um com seus personagens.'},
+  {f:'AB',t:'Se é seu primeiro romance, prefira a estrutura linear (os fatos em ordem cronológica). Mesmo que depois fragmente a narrativa, ter a cronologia fixada evita que você se perca.'},
+  {f:'AB',t:'Deixe o leitor perceber logo de saída o gênero, e mantenha-se nele. Nada mais desagradável que uma delicada história de amor virar comédia pastelão sem razão.'},
+  {f:'SC',t:'Toda história pertence a uma família de histórias. Conhecer a sua ajuda a cumprir o que o leitor espera dela, e então surpreendê-lo.'}
+ ],
+ perguntas:['Que livros parecidos com o seu você já leu e amou?','Seu leitor vai reconhecer o gênero nas primeiras páginas?']},
+
+{id:'logline',fase:'ideia',titulo:'A logline',
+ porque:'Uma única frase com a ideia dramática: protagonista, objetivo e força antagônica. Se ela não funciona em uma frase, a história ainda não está clara para você.',
+ tarefas:['Escreva uma frase de até 140 caracteres','Garanta que tem: quem, o que quer, o que impede','Teste: alguém que ouve quer saber o resto?','Dê um título provisório'],
+ campos:[
+  {k:'logline',l:'Sua logline',tipo:'area',rows:3,max:140,ph:'Um(a) [protagonista com um traço marcante] precisa [objetivo] antes que [força antagônica]...'},
+  {k:'titulo_prov',l:'Título provisório',hint:'Um bom título diz do que a história trata.',tipo:'text'}
+ ],
+ dicas:[
+  {f:'SF',t:'Comece com uma frase de cerca de 140 caracteres com a ideia dramática: protagonista, objetivo e força antagônica.'},
+  {f:'SC',t:'Uma boa logline tem ironia (uma contradição que fisga), cria uma imagem mental da história inteira e deixa claro quem é o herói e o que está em jogo.'},
+  {f:'SC',t:'Teste a logline em voz alta com outras pessoas antes de escrever. Se os olhos delas brilham, você tem uma história. Se não, ajuste a ideia, não só a frase.'}
+ ],
+ exemplo:'"Um hobbit descobre que o seu anel mágico é a chave para salvar a Terra-Média do Lorde das Trevas Sauron. Mas quem o ajudará nesta missão?" (exemplo do material Snowflake)',
+ perguntas:['Quem é o protagonista, em duas ou três palavras?','O que ele quer, concretamente?','O que (ou quem) se opõe?','Onde está a ironia ou a surpresa?']},
+
+{id:'conceito',fase:'ideia',titulo:'Questão dramática e apostas',
+ porque:'O que faz o leitor virar páginas é uma pergunta que ele precisa ver respondida e algo muito importante em jogo. Defina as duas coisas agora.',
+ tarefas:['Formule a pergunta central da história (sim ou não)','Diga o que o protagonista perde se falhar','Diga quem mais é afetado','Encontre o que há de novo na sua premissa'],
+ campos:[
+  {k:'questao_dramatica',l:'Questão dramática',hint:'A pergunta que o leitor carrega até o fim.',tipo:'area',rows:2,ph:'Conseguirá ... antes que ...?'},
+  {k:'aposta_pessoal',l:'O que está em jogo para o protagonista',tipo:'area',rows:3},
+  {k:'aposta_maior',l:'O que está em jogo além dele',hint:'Uma família, uma comunidade, um país, um modo de vida.',tipo:'area',rows:3},
+  {k:'alto_conceito',l:'O que é novo ou ousado na premissa',tipo:'area',rows:3}
+ ],
+ dicas:[
+  {f:'AZ',t:'Nos grandes romances está em jogo algo da maior importância. Muitas vezes a vida de um personagem corre perigo, e ele representa não só a si mesmo, mas uma comunidade ou um país.'},
+  {f:'AZ',t:'As apostas não precisam ser de vida ou morte: a realização pessoal, como um amor, funciona se os desejos do personagem tiverem intensidade tão vigorosa que pareçam tão poderosos quanto uma catástrofe.'},
+  {f:'AZ',t:'Alto conceito é uma premissa radical, até um pouco extravagante. Combinado com uma questão dramática forte, aumenta muito a chance de um grande livro.'}
+ ],
+ exemplo:'"Pode um jovem advogado escapar de uma firma de advocacia que parece respeitável, mas secretamente lava dinheiro para a Máfia, cujos assassinos liquidam qualquer advogado que sequer fale em tentar se afastar?" Questão dramática e alto conceito de A Firma, numa frase (citado por Zuckerman).'},
+
+{id:'sinopse',fase:'ideia',titulo:'O tema em uma frase',
+ porque:'Uma frase de trabalho, só para você: o tema da narrativa, a questão essencial do personagem e o conflito da história. Ela é a bússola quando você se perder.',
+ tarefas:['Escreva o tema em poucas palavras','Escreva a frase-sinopse com questão essencial + conflito'],
+ campos:[
+  {k:'tema',l:'Tema',hint:'Do que a história fala por baixo da trama.',tipo:'text',ph:'Ex.: o preço da lealdade'},
+  {k:'sinopse_frase',l:'Sinopse em uma frase',tipo:'area',rows:3,ph:'Um(a) ... que [questão essencial] se vê diante de [conflito]...'}
+ ],
+ dicas:[
+  {f:'AB',t:'Sinopse é um enunciado instrumental de uma única frase, em que você define o tema, identifica a questão essencial do personagem e o conflito da história.'},
+  {f:'AB',t:'Sinopse não é itinerário de escrita: é uma intenção. As sutilezas ficam implícitas e aparecerão na narrativa.'},
+  {f:'SC',t:'Em algum momento do começo, alguém vai dizer ao protagonista, de passagem, qual é o tema (a batida "Tema declarado"). Saber o tema agora ajuda a plantar essa fala.'}
+ ],
+ exemplo:'Hamlet: um príncipe inseguro e irresoluto (questão essencial) recebe do fantasma do pai a missão de vingar o seu assassinato (conflito). Exemplo usado por Assis Brasil.'},
+
+/* ---------- FASE 2 ---------- */
+{id:'protagonista',fase:'personagens',titulo:'O protagonista',
+ porque:'O personagem é o poderoso da história: é ele que irradia a narrativa. Aqui você descobre a marca profunda dele, o que ele quer e o que o move.',
+ tarefas:['Dê um nome e uma frase que o resuma','Descubra a questão essencial','Separe objetivo (o que quer) de motivação (por que quer)','Ache o que o torna único','Imagine a cena em que o leitor passa a torcer por ele'],
+ campos:[
+  {k:'prot_nome',l:'Nome',tipo:'text'},
+  {k:'prot_questao',l:'Questão essencial',hint:'Uma marca profunda e permanente, anterior à história, que seguirá com ele depois do ponto-final.',tipo:'area',rows:3,ph:'Ex.: a insatisfação permanente com tudo o que a vida oferece'},
+  {k:'prot_objetivo',l:'Objetivo na história',tipo:'area',rows:2},
+  {k:'prot_motivacao',l:'Motivação',hint:'Por que ele quer isso? A motivação materializa a questão essencial.',tipo:'area',rows:3},
+  {k:'prot_unico',l:'O que o torna único',hint:'Algo que só ele faria ou viveria.',tipo:'area',rows:3},
+  {k:'prot_defeitos',l:'Defeitos e contradições',tipo:'area',rows:2},
+  {k:'prot_gato',l:'A cena "salve o gato"',hint:'Um gesto logo no começo que faz o leitor gostar dele e torcer por ele.',tipo:'area',rows:2}
+ ],
+ dicas:[
+  {f:'AB',t:'Todos somos portadores de uma questão essencial. Cabe a você dar essa marca ao personagem, pois ela será necessária para deflagrar o conflito.'},
+  {f:'AB',t:'Se você pensar apenas no objetivo imediato do personagem, o fim estará muito próximo do começo. Pensando nas motivações, há material para sustentar quinhentas páginas.'},
+  {f:'AB',t:'Quanto mais único for um personagem, mais consistente será, e mais o leitor acreditará nele e em toda a história.'},
+  {f:'AZ',t:'Personagens memoráveis buscam o que querem com energia quase ilimitada, apesar de obstáculos que parecem insuperáveis. Não são impecáveis; o leitor se lembra deles pela combinação de determinação inabalável e humanidade.'},
+  {f:'AZ',t:'Seu livro provavelmente precisa de apenas um personagem memorável; é difícil acomodar mais de um.'},
+  {f:'SC',t:'Salve o gato: dê ao herói, cedo, uma atitude que faça o leitor gostar dele. Com um herói difícil, essa cena é ainda mais necessária.'}
+ ],
+ perguntas:['O que ele faria que ninguém mais faria?','O que ele mais teme perder?','Que mentira ele conta a si mesmo?']},
+
+{id:'conflito',fase:'personagens',titulo:'Antagonismo e conflito',
+ porque:'Conflito é o encontro dos fatores externos com a questão essencial do personagem. Ele não aparece e some: ele veio para ficar e para piorar.',
+ tarefas:['Nomeie as forças que se opõem ao objetivo','Encontre o ponto em que a questão essencial encontra o fator externo','Planeje três degraus de agravamento','Decida como a percepção do protagonista muda no fim'],
+ campos:[
+  {k:'antagonista',l:'Força antagônica',hint:'Uma pessoa, um grupo, a sociedade, a natureza, o próprio personagem.',tipo:'area',rows:3},
+  {k:'articulacao',l:'Ponto de articulação',hint:'O momento em que a questão essencial se encontra com o fator externo.',tipo:'area',rows:3,ph:'Ex.: quando o fantasma do pai pede vingança ao príncipe irresoluto'},
+  {k:'agravo1',l:'O conflito piora quando...',tipo:'area',rows:2},
+  {k:'agravo2',l:'...e piora ainda mais quando...',tipo:'area',rows:2},
+  {k:'agravo3',l:'...até chegar ao insuportável quando...',tipo:'area',rows:2},
+  {k:'mudanca',l:'Como a percepção do protagonista muda',tipo:'area',rows:3}
+ ],
+ dicas:[
+  {f:'AB',t:'Fatores externos + percepções e ações internas a partir da questão essencial = conflito da história, que gera tensão no leitor.'},
+  {f:'AB',t:'Se o conflito não se agrava, se não piora a cada capítulo, não há narrativa de ficção.'},
+  {f:'AB',t:'Se você não criar um objetivo para o personagem, ele não vai inventar um sozinho.'},
+  {f:'AB',t:'No fim, mais que uma transformação, ocorre uma alteração da percepção do personagem acerca do conflito.'},
+  {f:'SC',t:'Cuidado com a geleira: o perigo precisa ser próximo e iminente, não uma ameaça lenta e distante.'},
+  {f:'SC',t:'Pacto do arco: todos os personagens importantes mudam ao longo da história, exceto o vilão.'}
+ ]},
+
+{id:'elenco',fase:'personagens',titulo:'O elenco',ferramenta:'personagens',
+ porque:'Crie uma ficha para cada personagem e aprofunde-a em três camadas, como no método Snowflake. Volte aqui sempre que um personagem novo aparecer.',
+ tarefas:['Camada 1: nome, papel e uma frase-resumo de cada um','Camada 2: questão essencial, objetivo e arco (início, meio, fim)','Camada 3: ficha completa (físico, social, psicológico) e a história contada do ponto de vista dele'],
+ dicas:[
+  {f:'SF',t:'Escreva uma página para os personagens principais e meia página para os demais. No começo, basta o nome e a logline de cada um.'},
+  {f:'SF',t:'Depois, conte a história do ponto de vista de cada um e rascunhe o arco. Na ficha final, mostre a transformação do personagem.'},
+  {f:'AZ',t:'Explore relacionamentos familiares e não familiares: são eles que criam drama interpessoal. Coadjuvantes que amam ou admiram o protagonista fazem o leitor sentir empatia por ele, mesmo com seus defeitos.'},
+  {f:'AB',t:'Apresente os personagens aos poucos, como os instrumentos que entram um a um no Bolero de Ravel. Um ou dois no início; os outros nas páginas seguintes.'}
+ ]},
+
+/* ---------- FASE 3 ---------- */
+{id:'espaco',fase:'mundo',titulo:'O espaço e a pesquisa',
+ porque:'Onde a história acontece? O espaço não é cenário de fundo: ele revela o estado moral dos personagens e dá ao leitor a confiança de que você sabe do que está falando.',
+ tarefas:['Liste os lugares principais','Fixe a época','Anote o que precisa pesquisar','Para cada lugar, pense nas sensações físicas'],
+ campos:[
+  {k:'lugares',l:'Lugares principais',tipo:'area',rows:4},
+  {k:'epoca',l:'Época',tipo:'text',ph:'Ex.: Porto Alegre, inverno de 1964'},
+  {k:'pesquisa',l:'O que preciso pesquisar',tipo:'area',rows:4},
+  {k:'sentidos',l:'Sensações: cheiros, sons, texturas, temperatura',tipo:'area',rows:3},
+  {k:'espaco_moral',l:'Como os lugares refletem o que os personagens sentem',tipo:'area',rows:3},
+  {k:'regra_magica',l:'A regra especial do seu mundo (se houver)',hint:'Magia, tecnologia, sobrenatural: só uma por história.',tipo:'area',rows:2}
+ ],
+ dicas:[
+  {f:'AB',t:'Fixe onde e quando a narrativa se situa. Isso evita anacronismos e percursos por lugares que não condizem com a geografia, mesmo que você invente lugares.'},
+  {f:'AB',t:'Quanto maior o número de sensações físicas experimentadas pelo personagem, mais o leitor acreditará nele.'},
+  {f:'AB',t:'Antes de descrever, pergunte: esse espaço é o mais adequado para esta cena? Não precisa descrever os espaços de modo completo.'},
+  {f:'AZ',t:'Integre a informação na ação. Se um dado de pesquisa não ajuda a explicar os personagens nem desenvolve a trama, o livro fica melhor sem ele.'},
+  {f:'SC',t:'O papa na piscina: quando precisar explicar algo, faça-o enquanto algo interessante acontece na cena.'},
+  {f:'SC',t:'Mumbo jumbo duplo: o leitor aceita uma única "mágica" por história. Duas ao mesmo tempo quebram a credibilidade.'}
+ ]},
+
+{id:'tempo',fase:'mundo',titulo:'O tempo',
+ porque:'Quanto tempo a história dura e em que ordem você vai contá-la. Organize a cronologia mesmo que pretenda embaralhá-la depois.',
+ tarefas:['Diga o período que a história cobre','Monte a linha do tempo dos eventos','Liste os flashbacks realmente necessários'],
+ campos:[
+  {k:'duracao',l:'Quanto tempo a história cobre',tipo:'text',ph:'Ex.: três semanas de agosto'},
+  {k:'linha_tempo',l:'Linha do tempo (em ordem cronológica)',hint:'Inclua o passado dos personagens que importa para a história.',tipo:'area',rows:7},
+  {k:'flashbacks',l:'Flashbacks previstos e por que são necessários',tipo:'area',rows:3}
+ ],
+ dicas:[
+  {f:'AB',t:'O real interesse do leitor sempre será pela história atual, e não pelo flashback. Use-o com economia.'},
+  {f:'AB',t:'O flashback interrompe a história. Por isso deve merecer a mesma atenção que você dedica à história atual.'},
+  {f:'AB',t:'É no segundo capítulo que muitas vezes ocorre uma recuperação do passado, para iluminar e dar sentido ao presente.'},
+  {f:'AB',t:'Use o flashforward com cuidado: antecipar eventos pode tirar a tensão.'}
+ ]},
+
+{id:'focalizacao',fase:'mundo',titulo:'Quem conta a história',
+ porque:'O leitor precisa saber, desde o início, quem está contando. Escolha a voz e os personagens de ponto de vista.',
+ tarefas:['Escolha o tipo de narrador','Escolha os personagens de ponto de vista','Justifique cada um'],
+ campos:[
+  {k:'narrador',l:'Narrador',tipo:'select',op:['','Primeira pessoa','Terceira pessoa, colada a um personagem','Terceira pessoa, vários personagens','Terceira pessoa onisciente']},
+  {k:'povs',l:'Personagens de ponto de vista',tipo:'area',rows:3},
+  {k:'pov_razao',l:'Por que esses (e não outros)',tipo:'area',rows:3}
+ ],
+ dicas:[
+  {f:'AB',t:'Se quiser manter forte o conflito, procure contar a história na perspectiva de um só personagem. Para mostrar "o outro lado" do conflito, você precisará de mais focalizações.'},
+  {f:'AB',t:'Você pode usar quantas focalizações internas quiser, mas deve ter razões para isso.'},
+  {f:'AZ',t:'Para um grande romance de trama, Zuckerman recomenda o menor número possível de pontos de vista, mas não menos que três ou quatro; acima de seis ou sete, o foco emocional se dispersa.'},
+  {f:'AZ',t:'Escolha os personagens que impelem a ação com mais vigor e os que têm mais em jogo no desenlace. Muitas vezes é melhor decidir isso depois de avançar no esboço.'}
+ ],
+ exemplo:'Os dois autores não se contradizem: uma novela intimista costuma pedir uma voz só (Assis Brasil); um romance de trama larga, várias (Zuckerman).'},
+
+/* ---------- FASE 4 ---------- */
+{id:'storyline',fase:'estrutura',titulo:'A história em cinco frases',
+ porque:'Expanda a logline num parágrafo de cinco frases, seguindo os três atos. Cada frase termina com um gancho.',
+ tarefas:['Frase 1: apresente a história','Frases 2 a 4: problemas e obstáculos','Frase 5: a resolução'],
+ campos:[
+  {k:'sl1',l:'1. Apresentação',hint:'Termine com um gancho.',tipo:'area',rows:2},
+  {k:'sl2',l:'2. Primeiro problema',tipo:'area',rows:2},
+  {k:'sl3',l:'3. O problema cresce',tipo:'area',rows:2},
+  {k:'sl4',l:'4. A situação mais difícil',tipo:'area',rows:2},
+  {k:'sl5',l:'5. Resolução',hint:'Feche as pontas soltas.',tipo:'area',rows:2}
+ ],
+ dicas:[
+  {f:'SF',t:'1ª frase apresenta a história, com gancho no final. 2ª, 3ª e 4ª mostram problemas e obstáculos, cada uma com gancho. 5ª resolve as pontas soltas.'},
+  {f:'AB',t:'O enredo organiza os eventos pela relação de causa e efeito, com a intenção de apresentar e agravar o conflito, resolvendo-o ou não.'}
+ ]},
+
+{id:'sinopse-longa',fase:'estrutura',titulo:'A sinopse em cinco parágrafos',
+ porque:'Transforme cada frase do passo anterior num parágrafo. Cada parágrafo termina num ponto de virada.',
+ tarefas:['Um parágrafo por frase da história em cinco frases','Termine cada um com uma virada'],
+ campos:[
+  {k:'sp1',l:'Parágrafo 1',tipo:'area',rows:5,ref:'sl1'},
+  {k:'sp2',l:'Parágrafo 2',tipo:'area',rows:5,ref:'sl2'},
+  {k:'sp3',l:'Parágrafo 3',tipo:'area',rows:5,ref:'sl3'},
+  {k:'sp4',l:'Parágrafo 4',tipo:'area',rows:5,ref:'sl4'},
+  {k:'sp5',l:'Parágrafo 5',tipo:'area',rows:5,ref:'sl5'}
+ ],
+ dicas:[
+  {f:'SF',t:'Transforme cada frase do passo 2 em um parágrafo. Cada parágrafo termina com um ponto de virada.'},
+  {f:'AB',t:'Expandir uma sinopse significa transformar em eventos aquilo que está expresso de maneira abstrata.'}
+ ]},
+
+{id:'batidas',fase:'estrutura',titulo:'As 15 batidas',ferramenta:'batidas',
+ porque:'O mapa de Save the Cat: 15 momentos que quase toda história bem contada atravessa. Diga o que acontece em cada um; o site calcula onde ele cai no seu livro.',
+ tarefas:['Preencha as batidas na ordem que preferir','Comece pelas fixas: catalisador, ponto médio, tudo está perdido','Compare a imagem de abertura com a final'],
+ dicas:[
+  {f:'SC',t:'As batidas não são fórmula: são a forma como as histórias satisfazem o leitor. Use as posições como referência, não como lei.'},
+  {f:'SC',t:'A imagem final é o oposto da de abertura: a prova de que houve mudança.'},
+  {f:'AB',t:'O gráfico com a linha ascendente, cheia de altos e baixos até o clímax, aparece em quase todos os manuais. Não o use de modo automático: recheie-o com o que você sabe do seu personagem.'}
+ ]},
+
+{id:'grandes-cenas',fase:'estrutura',titulo:'Grandes cenas e subtramas',
+ porque:'Um romance de sucesso tem de dez a vinte momentos em que o destino dos personagens muda profundamente, e um confronto final que o leitor espera desde o início.',
+ tarefas:['Liste as grandes cenas','Descreva a cena obrigatória','Liste as perguntas que você vai plantar','Defina as subtramas'],
+ campos:[
+  {k:'grandes',l:'Grandes cenas (uma por linha)',hint:'Declarações, traições, mortes, salvamentos, revelações.',tipo:'area',rows:8},
+  {k:'obrigatoria',l:'A cena obrigatória',hint:'O confronto, perto do fim, entre as duas forças principais.',tipo:'area',rows:4},
+  {k:'perguntas_plantadas',l:'Perguntas que você vai plantar na mente do leitor',tipo:'area',rows:4},
+  {k:'subtramas',l:'Subtramas',hint:'Para o ritmo, para o alívio e para o tema (a "história B").',tipo:'area',rows:4}
+ ],
+ dicas:[
+  {f:'AZ',t:'Uma grande cena muitas vezes traz uma surpresa, gira em torno de um tremendo conflito, altera os planos e sonhos dos personagens e se estende por um bom número de páginas. Quase sempre alguém quer desesperadamente algo do outro.'},
+  {f:'AZ',t:'Construa a expectativa: prepare as grandes cenas com antecedência. Em E o Vento Levou, a preparação do primeiro encontro de Scarlett e Ashley se estende por mais de cem páginas.'},
+  {f:'AZ',t:'A cena obrigatória (la scène à faire) é o confronto perto do final entre as duas forças que se opõem, que resolve a questão entre elas.'},
+  {f:'AZ',t:'Subtramas dão pausa na intensidade, às vezes com valor cômico, e controlam o ritmo de altos e baixos.'},
+  {f:'SC',t:'A história B, geralmente uma relação de amor ou amizade, é a que carrega o tema e ajuda o herói a encontrar a solução no fim.'}
+ ]},
+
+{id:'argumento',fase:'estrutura',titulo:'O argumento',
+ porque:'Junte a sinopse, os personagens e as batidas num texto corrido de 5 a 10 páginas: a história inteira, evento por evento, do começo ao fim.',
+ tarefas:['Expanda cada parágrafo da sinopse em cerca de uma página','Incorpore os arcos dos personagens','Verifique a causa e efeito entre os eventos'],
+ campos:[
+  {k:'argumento',l:'Argumento',hint:'Escreva sem medo; é um documento de trabalho.',tipo:'area',rows:22,contar:true}
+ ],
+ dicas:[
+  {f:'SF',t:'A sinopse vira argumento, um texto de 5 a 10 páginas: aumente cada parágrafo em uma página e una com o rascunho dos personagens.'},
+  {f:'AB',t:'No resumo você prevê os eventos do enredo. Ao selecioná-los, mostra que tem experiência de vida; ao escrevê-los, mostra que é escritor.'},
+  {f:'AB',t:'Lembre as premissas: o personagem consistente comanda a narrativa; questão essencial, motivações e objetivo, em atrito com os fatores externos, provocam os eventos; o enredo agrava o conflito.'},
+  {f:'AZ',t:'Ken Follett reescreveu o esboço de O Homem de São Petersburgo várias vezes antes do livro. Os problemas que se resolvem no esboço custam muito menos do que no manuscrito.'}
+ ]},
+
+{id:'cenas',fase:'estrutura',titulo:'O quadro de cenas',ferramenta:'cenas',
+ porque:'Divida o argumento em cenas e capítulos. Cada cartão é uma cena: um lugar, um tempo, alguém querendo algo e uma mudança. Depois desenvolva cada uma em escaleta.',
+ tarefas:['Crie um cartão por cena (a quantidade sugerida aparece abaixo)','Para cada uma: quem quer o quê, qual o conflito, o que muda','Escreva a escaleta: ações e falas principais'],
+ dicas:[
+  {f:'SF',t:'Cena é espaço + tempo. As cenas devem ter o propósito de fazer a história avançar.'},
+  {f:'SC',t:'No quadro, cerca de 40 cartões divididos em quatro fileiras. Em cada cartão, a mudança emocional (de + para −, ou o contrário) e o conflito.'},
+  {f:'AZ',t:'Em cada cena, os personagens fazem coisas, descobrem coisas e têm coisas feitas a eles, e isso altera a situação de alguém. Se uma cena não muda nada, corte ou reescreva.'},
+  {f:'AB',t:'Use a cena quando a questão essencial ou o conflito estiverem presentes. Para meras transições, use o sumário.'},
+  {f:'SF',t:'Escaleta: desenvolva as cenas, incluindo diálogos e discussões. Ao fim deste passo você terá umas 50 páginas de base.'}
+ ]},
+
+/* ---------- FASE 5 ---------- */
+{id:'primeiro-capitulo',fase:'escrita',titulo:'O primeiro capítulo',ferramenta:'escrever',
+ porque:'A pura alegria do começo. Use a euforia, mas com método: clareza, poucos personagens, a voz definida, o gênero sinalizado e o conflito à vista.',
+ tarefas:['Escreva a primeira frase','Escreva o primeiro capítulo no manuscrito','Confira a lista abaixo'],
+ campos:[
+  {k:'primeira_frase',l:'Sua primeira frase',tipo:'area',rows:2},
+  {k:'chk_cap1',l:'Antes de seguir, confira',tipo:'check',itens:[
+   ['Apresento só um ou dois personagens relevantes no início','Os outros chegam aos poucos'],
+   ['Fica claro quem conta a história','Focalização definida'],
+   ['O gênero é reconhecível',''],
+   ['O conflito aparece cedo','Num livro de 350 páginas, nas primeiras dez'],
+   ['Há uma pergunta plantada que o leitor quer ver respondida',''],
+   ['A imagem de abertura mostra o protagonista antes da mudança',''],
+   ['O texto é claro: o mistério está no conteúdo, não na compreensão','']]}
+ ],
+ dicas:[
+  {f:'AB',t:'Clareza, clareza e, ainda, clareza. Sua história pode ser de mistério, mas seu texto não pode ser misterioso.'},
+  {f:'AB',t:'Se você deseja que as pessoas se abandonem à leitura, ao invés de a abandonarem, apresente o conflito no início.'},
+  {f:'AB',t:'Conflito-espoleta: abra com um conflito menor e intenso que leva ao conflito principal, como em O amor nos tempos do cólera.'},
+  {f:'AZ',t:'Plante questões: "Perdoe-me, Padre, pois eu pequei", a abertura de Jardim das Mentiras, cria perguntas imediatas (quem pecou? qual pecado?) que sustentam um capítulo inteiro.'},
+  {f:'AB',t:'Sem um conflito imediato, só uma linguagem superior ou a "sabedoria do texto" (detalhes concretos que mostram domínio do assunto) seguram o leitor. Para quem começa, o conflito é mais seguro.'}
+ ]},
+
+{id:'miolo',fase:'escrita',titulo:'O segundo capítulo e o miolo',ferramenta:'escrever',
+ porque:'Passada a euforia, vem o medo do segundo capítulo e a travessia do meio. É aqui que acontece "tudo": o conflito se agrava e os personagens são postos à prova.',
+ tarefas:['Defina uma meta diária e um horário','Escreva capítulo por capítulo seguindo o quadro de cenas','Em cada capítulo, confira se há mudanças suficientes'],
+ campos:[
+  {k:'meta_dia',l:'Meta diária de palavras',tipo:'num',ph:'500'},
+  {k:'rotina',l:'Quando e onde vou escrever',tipo:'text',ph:'Ex.: segunda a sexta, 6h às 7h, na mesa da cozinha'}
+ ],
+ dicas:[
+  {f:'AB',t:'O segundo capítulo é o mais importante: nele o protagonista se firma, quase todos os personagens já são conhecidos e entram em ação as forças que se opõem ao objetivo.'},
+  {f:'AB',t:'O ficcionista não pode ser dominado pelo enredo; é ele quem deve dominá-lo. Conhecer bem o material é a principal cura para os males do segundo capítulo.'},
+  {f:'AB',t:'O miolo não é uma ponte a atravessar depressa: é o coração da narrativa, onde o conflito se agrava e você submete o personagem a todos os problemas que criou para ele.'},
+  {f:'AZ',t:'Pontos de história: se um capítulo de quinze páginas tem só duas ou três mudanças na dinâmica entre os personagens, provavelmente está fraco. Corte ou introduza novos elementos.'},
+  {f:'SC',t:'Diversão e brincadeiras é a "promessa da premissa": o que o leitor veio ver. Depois do ponto médio, os vilões se aproximam por fora e as dúvidas crescem por dentro.'},
+  {f:'AZ',t:'Seja obstinado. A maioria das pessoas que começa um romance nunca o conclui; com cinquenta ou cem páginas, muita gente desiste. (Ken Follett, na introdução)'}
+ ]},
+
+{id:'fantasmas',fase:'escrita',titulo:'Caçar fantasmas',
+ porque:'Antes de escrever o final, faça uma revisão com uma intenção específica: achar restos de decisões antigas que contradizem a história de agora.',
+ tarefas:['Releia procurando incoerências','Anote cada fantasma','Resolva-os agora, não depois'],
+ campos:[
+  {k:'fantasmas',l:'Fantasmas encontrados e como resolvi',hint:'Ex.: "Cap. 4: Adela fala da bolsa de estudos, mas mudei a personalidade dela no cap. 9."',tipo:'area',rows:8}
+ ],
+ dicas:[
+  {f:'AB',t:'Antes de escrever o final, revise o texto para ver se não há incongruências quanto à lógica da história. Se encontrá-las, resolva-as agora. Mais tarde você pode esquecer.'},
+  {f:'AB',t:'Fantasmas nascem quando você muda um personagem no meio da escrita e esquece de apagar ou transformar as cenas antigas.'}
+ ]},
+
+{id:'final',fase:'escrita',titulo:'O final',ferramenta:'escrever',
+ porque:'O alívio sob um céu de dúvidas. Clímax, a cena obrigatória, e um final claro que termine numa cena.',
+ tarefas:['Escreva o clímax','Considere um breve esmaecimento do conflito','Escreva a imagem final','Pare quando acabar'],
+ campos:[
+  {k:'imagem_final',l:'A imagem final',hint:'Compare com a imagem de abertura nas batidas.',tipo:'area',rows:3},
+  {k:'chk_final',l:'Antes de escrever "fim"',tipo:'check',itens:[
+   ['O final é claro: quem é quem, quem fala, onde e quando',''],
+   ['A cena obrigatória entrega o confronto prometido',''],
+   ['O romance termina numa cena, não num sumário',''],
+   ['Parei quando o romance acabou','Sem epílogo que resume a vida de todos'],
+   ['Reservei um horário descansado para escrever a última cena','']]}
+ ],
+ dicas:[
+  {f:'AB',t:'Nenhum final agrada ao leitor: o que fica na memória é o personagem. Sossegue. Se o romance for bom, o final tenderá a ser bom também.'},
+  {f:'AB',t:'Depois do clímax pode vir um trecho curtíssimo, o esmaecimento do conflito, que traz um alívio relativo.'},
+  {f:'AB',t:'Quando acabar seu romance, pare de escrevê-lo. E nunca termine num sumário, mas sim numa cena.'},
+  {f:'AB',t:'Dedique o seu melhor ao final: escreva a última cena num horário em que esteja no domínio de suas forças, não num fim de noite.'},
+  {f:'SC',t:'No final, o herói aplica o que aprendeu, a trama A e a história B se unem, e o mundo antigo dá lugar a um novo.'}
+ ]},
+
+/* ---------- FASE 6 ---------- */
+{id:'reescrita',fase:'revisao',titulo:'Revisão e reescrita',
+ porque:'Quase nenhum romance sai pronto da primeira vez. A maioria dos autores de sucesso escreve pelo menos dois textos completos, com um polimento final.',
+ tarefas:['Deixe o manuscrito descansar','Releia como se fosse de outra pessoa','Use a lista para guiar a segunda versão'],
+ campos:[
+  {k:'chk_rev',l:'Lista de revisão',tipo:'check',itens:[
+   ['Deixei o texto descansar uma ou duas semanas','Zuckerman'],
+   ['Reli com objetividade fria, como se outro tivesse escrito','Zuckerman'],
+   ['O conflito se agrava a cada capítulo','Assis Brasil'],
+   ['Cada cena muda a situação de algum personagem','Zuckerman e Save the Cat'],
+   ['Cenas sem conflito viraram sumário ou foram cortadas','Assis Brasil'],
+   ['A pesquisa está integrada na ação','Zuckerman'],
+   ['O protagonista age e quer algo desesperadamente','Zuckerman'],
+   ['Os personagens importantes mudam (menos o vilão)','Save the Cat'],
+   ['Só há uma "mágica" na história','Save the Cat'],
+   ['Os flashbacks são necessários e econômicos','Assis Brasil'],
+   ['Os diálogos não são automáticos: cada fala serve','Assis Brasil'],
+   ['Não restam fantasmas nem incoerências','Assis Brasil'],
+   ['A imagem final espelha a de abertura','Save the Cat'],
+   ['Escrevi a segunda versão completa','Zuckerman']]},
+  {k:'notas_rev',l:'Fraquezas que encontrei e como vou resolvê-las',tipo:'area',rows:6}
+ ],
+ dicas:[
+  {f:'AZ',t:'Compare-se a um escultor: a primeira rodada reduz o bloco ao tamanho certo; a segunda define algumas partes; ao final, a figura emerge. Para a maioria dos escritores, essa é a parte mais agradável.'},
+  {f:'AZ',t:'Seja implacável ao determinar as fraquezas, depois calcule como vai eliminá-las. Pode ser preciso repetir o processo três ou quatro vezes.'}
+ ]},
+
+{id:'estilo',fase:'revisao',titulo:'Estilo e diálogos',
+ porque:'Na passada final, o foco é a frase: o ritmo, a precisão das palavras e as falas dos personagens.',
+ tarefas:['Defina seu estilo (essencial ou abundante)','Revise os diálogos','Leia em voz alta trechos-chave'],
+ campos:[
+  {k:'estilo',l:'Como é o estilo desta obra',tipo:'area',rows:3},
+  {k:'palavras_vicio',l:'Palavras e tiques que repito demais',tipo:'area',rows:3}
+ ],
+ dicas:[
+  {f:'AB',t:'Quanto mais você se determinar a "fazer literatura", mais longe estará dela.'},
+  {f:'AB',t:'Num estilo essencial, enxuto, vale intercalar de vez em quando uma passagem mais ampla para dar respiro.'},
+  {f:'AB',t:'O diálogo ficcional é diferente do real. Não escreva diálogos de modo automático: pense se ele é imprescindível naquele momento.'},
+  {f:'AZ',t:'As palavras são nossas ferramentas, e as distinções sutis importam, mesmo que o leitor não as perceba. Você nunca será escritor se não amar a língua que usa. (Ken Follett)'}
+ ]},
+
+{id:'publicar',fase:'revisao',titulo:'Leitores e publicação',
+ porque:'Um livro pronto precisa de olhos de fora antes de ir para o mundo.',
+ tarefas:['Escolha leitores críticos','Busque uma leitura profissional fria','Prepare a apresentação da obra'],
+ campos:[
+  {k:'leitores',l:'Leitores críticos, oficina ou mentor',tipo:'area',rows:3},
+  {k:'apresentacao',l:'Apresentação da obra (para editoras ou agentes)',hint:'Use a logline e a sinopse que você já escreveu.',tipo:'area',rows:5},
+  {k:'plano_pub',l:'Plano de publicação',tipo:'area',rows:4}
+ ],
+ dicas:[
+  {f:'AZ',t:'Depois de reformular o romance com a ajuda de uma pessoa ou de uma oficina, providencie uma segunda leitura de alguém que nunca leu o manuscrito: ninguém mais terá a mesma objetividade fria.'},
+  {f:'AZ',t:'Quase todos os autores de best-sellers recebem ajuda editorial. Troque críticas com colegas romancistas.'},
+  {f:'AZ',t:'Marketing é glacê no bolo. Seu trabalho principal é escrever um romance inesquecível sobre um assunto de ampla atração.'},
+  {f:'AB',t:'Antes de pensar em sucesso, pense em ser competente.'}
+ ]}
+];
+
+/* Caminho por forma: o conto pula o que só faz sentido num texto longo */
+const PULA={Conto:['elenco','tempo','sinopse-longa','batidas','grandes-cenas','argumento','fantasmas']};
+const META_SUG={Conto:5000,Novela:30000,Romance:80000};
+const CENAS_SUG={Conto:'de 3 a 8',Novela:'cerca de 20',Romance:'cerca de 40'};
+const TIT_CONTO={'primeiro-capitulo':'A abertura','miolo':'O desenvolvimento','cenas':'As cenas do conto'};
+const conto=o=>o?.c?.forma==='Conto';
+const passos=o=>PASSOS.filter(p=>!(PULA[o?.c?.forma]||[]).includes(p.id));
+const titulo=(o,p)=>(conto(o)&&TIT_CONTO[p.id])||p.titulo;
+const parte=o=>conto(o)?'Parte':'Capítulo';
+
+const BATIDAS=[
+ {id:'b1',n:'Imagem de abertura',a:0,b:1,d:'Um retrato do protagonista e do mundo antes da história. Dá o tom.'},
+ {id:'b2',n:'Tema declarado',a:5,b:5,d:'Alguém diz ao protagonista, de passagem, a verdade que ele ainda não entende.'},
+ {id:'b3',n:'Preparação',a:1,b:10,d:'Apresente o herói, o mundo e tudo o que falta ou está errado na vida dele.'},
+ {id:'b4',n:'Catalisador',a:11,b:11,d:'O acontecimento que vira a vida do herói de cabeça para baixo.'},
+ {id:'b5',n:'Debate',a:11,b:23,d:'A dúvida: devo ir? Consigo? O herói resiste à mudança.'},
+ {id:'b6',n:'Virada para o ato 2',a:23,b:23,d:'O herói decide, por escolha própria, entrar no mundo novo.'},
+ {id:'b7',n:'História B',a:27,b:27,d:'Começa a subtrama (amor, amizade, mentor) que vai carregar o tema.'},
+ {id:'b8',n:'Diversão e brincadeiras',a:27,b:50,d:'A promessa da premissa: o que o leitor veio ver acontecer.'},
+ {id:'b9',n:'Ponto médio',a:50,b:50,d:'Uma falsa vitória ou falsa derrota. As apostas sobem, o relógio começa a correr.'},
+ {id:'b10',n:'Os vilões se aproximam',a:50,b:68,d:'Pressão de fora e rachaduras por dentro: a equipe se desfaz.'},
+ {id:'b11',n:'Tudo está perdido',a:68,b:68,d:'O pior momento. Algo ou alguém "morre", literal ou simbolicamente.'},
+ {id:'b12',n:'Noite escura da alma',a:68,b:77,d:'O luto. O herói toca o fundo antes de entender o que precisa.'},
+ {id:'b13',n:'Virada para o ato 3',a:77,b:77,d:'A solução aparece, muitas vezes graças à história B.'},
+ {id:'b14',n:'Final',a:77,b:99,d:'O herói aplica o que aprendeu, enfrenta o antagonista e cria um mundo novo.'},
+ {id:'b15',n:'Imagem final',a:100,b:100,d:'O oposto da imagem de abertura: a prova de que houve mudança.'}
+];
+
+const ATOS=[
+ {id:'1',n:'Ato 1',d:'Preparação até a virada (0 a 23%)'},
+ {id:'2a',n:'Ato 2, primeira metade',d:'Até o ponto médio (23 a 50%)'},
+ {id:'2b',n:'Ato 2, segunda metade',d:'Até tudo está perdido (50 a 77%)'},
+ {id:'3',n:'Ato 3',d:'O final (77 a 100%)'}
+];
+const PAPEIS=['Protagonista','Antagonista','Interesse amoroso','Mentor','Aliado','Coadjuvante','Outro'];
+
+/* ---------------- Estado ---------------- */
+let obras={};
+let atual=null;
+try{obras=JSON.parse(localStorage.getItem(KEY)||'{}')||{};atual=localStorage.getItem(KEYATUAL)}catch(e){obras={}}
+const obra=()=>atual&&obras[atual]?obras[atual]:null;
+
+function novaObra(titulo,forma,meta){
+ const o={id:novoId(),titulo:titulo||'Obra sem título',meta:Number(meta)||META_SUG[forma]||80000,c:{forma:forma||''},feitos:{},personagens:[],batidas:{},cenas:[],capitulos:[{id:novoId(),titulo:(forma==='Conto'?'Parte':'Capítulo')+' 1',texto:'',at:Date.now()}],capAtual:null,dia:{d:hoje(),base:0},criado:Date.now(),at:Date.now()};
+ obras[o.id]=o;return o;
+}
+const totalPalavras=o=>o.capitulos.reduce((s,c)=>s+palavras(c.texto),0);
+const progresso=o=>{const ps=passos(o),n=ps.filter(p=>o.feitos[p.id]).length;return{n,t:ps.length,pct:Math.round(n/ps.length*100)}};
+const progFase=(o,f)=>{const ps=passos(o).filter(p=>p.fase===f);return ps.length?ps.filter(p=>o.feitos[p.id]).length/ps.length:0};
+let ultimoPasso=null;
+
+/* ---------------- Salvamento (navegador + conta) ---------------- */
+let nuvem=null,nuvemPronta=false,salvando=false,denovo=false,tmr=null;
+const sujo={meta:new Set(),caps:new Set(),apagar:[]};
+const status=t=>{$('#status').textContent=t};
+function marcar(o,capId){o.at=Date.now();sujo.meta.add(o.id);if(capId)sujo.caps.add(o.id+'/'+capId);agendar()}
+function agendar(){status('Salvando…');clearTimeout(tmr);tmr=setTimeout(salvar,900)}
+function salvarLocal(){try{localStorage.setItem(KEY,JSON.stringify(obras));if(atual)localStorage.setItem(KEYATUAL,atual);return true}catch(e){return false}}
+const refObra=id=>nuvem.db.collection('data/users/'+nuvem.id).doc(id);
+const refCaps=id=>refObra(id).collection('caps');
+function metaDe(o){const m=JSON.parse(JSON.stringify(o));m.capitulos=o.capitulos.map(c=>({id:c.id,titulo:c.titulo,at:c.at||0}));return m}
+async function salvar(){
+ const okLocal=salvarLocal();
+ if(!nuvem||!nuvemPronta){status(okLocal?'Salvo neste navegador':'Não foi possível salvar neste navegador: faça um backup');return}
+ if(salvando){denovo=true;return}
+ salvando=true;
+ const metas=[...sujo.meta],caps=[...sujo.caps],dels=sujo.apagar.splice(0);sujo.meta.clear();sujo.caps.clear();
+ try{
+  for(const d of dels){await (d.cap?refCaps(d.obra).doc(d.cap):refObra(d.obra)).delete()}
+  for(const id of metas){const o=obras[id];if(o)await refObra(id).set(metaDe(o))}
+  for(const k of caps){const[oid,cid]=k.split('/');const c=obras[oid]?.capitulos.find(x=>x.id===cid);if(c)await refCaps(oid).doc(cid).set({texto:c.texto||'',at:c.at||0})}
+  status('Salvo na sua conta');
+ }catch(e){
+  metas.forEach(m=>sujo.meta.add(m));caps.forEach(c=>sujo.caps.add(c));sujo.apagar.push(...dels);
+  status(e&&e.code==='quota_exceeded'?'Espaço da conta cheio: salvo só neste navegador':'Salvo neste navegador (sem conexão com a conta)');
+ }
+ salvando=false;
+ if(denovo){denovo=false;salvar()}
+}
+function leituraConfirmada(q){
+ return new Promise((ok,erro)=>{
+  let un=null;const t=setTimeout(()=>{un&&un();erro({code:'timeout'})},10000);
+  un=q.onSnapshot(s=>{if(!s.metadata.fromCache){clearTimeout(t);setTimeout(()=>un&&un(),0);ok(s)}},e=>{clearTimeout(t);erro(e)});
+ });
+}
+async function iniciarNuvem(){
+ const c=window.claude;if(!c||typeof c.use!=='function')return;
+ try{
+  const [db,u]=await Promise.all([c.use('db'),c.use('user')]);
+  if(!db||!u)return;
+  const id=await u.id();if(!id)return;
+  nuvem={db,id};status('Conectando à sua conta…');
+  const snap=await leituraConfirmada(db.collection('data/users/'+id));
+  const vistos=new Set();
+  for(const d of snap.docs){
+   vistos.add(d.id);
+   const r=JSON.parse(JSON.stringify(d.data()||{}));const l=obras[d.id];
+   if(!l||(r.at||0)>(l.at||0)){
+    const textos={};(l?.capitulos||[]).forEach(x=>textos[x.id]=x);
+    r.capitulos=(r.capitulos||[]).map(x=>({...x,texto:textos[x.id]?.texto||'',at:textos[x.id]?.at||0}));
+    obras[d.id]=r;
+   }else if((l.at||0)>(r.at||0))sujo.meta.add(d.id);
+   const cs=await leituraConfirmada(refCaps(d.id));
+   const o=obras[d.id],nuv={};cs.docs.forEach(x=>nuv[x.id]=x.data()||{});
+   for(const cap of o.capitulos){
+    const n=nuv[cap.id];
+    if(n&&(n.at||0)>(cap.at||0)){cap.texto=n.texto||'';cap.at=n.at||0}
+    else if(!n||(cap.at||0)>(n.at||0))sujo.caps.add(o.id+'/'+cap.id);
+   }
+  }
+  for(const o of Object.values(obras))if(!vistos.has(o.id)){sujo.meta.add(o.id);o.capitulos.forEach(c=>sujo.caps.add(o.id+'/'+c.id))}
+  nuvemPronta=true;salvarLocal();
+  renderSeguro();
+  if(sujo.meta.size||sujo.caps.size)salvar();else status('Salvo na sua conta');
+ }catch(e){status('Salvo neste navegador');nuvem=null}
+}
+let dl=null;
+if(window.claude&&typeof window.claude.use==='function'){window.claude.use('downloads').then(x=>{dl=x}).catch(()=>{})}
+async function baixar(nome,texto,tipo){
+ if(dl){try{await dl.save({filename:nome,data:texto});return}catch(e){toast('O download não foi concluído');return}}
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([texto],{type:tipo+';charset=utf-8'}));a.download=nome;document.body.append(a);a.click();a.remove();
+}
+async function copiar(t){try{await navigator.clipboard.writeText(t);toast('Copiado')}catch(e){toast('Não foi possível copiar')}}
+
+/* ---------------- Toast com desfazer ---------------- */
+let tTmr;
+function toast(msg,desfazer){
+ const el=$('#toast');el.hidden=false;
+ el.innerHTML='<span>'+esc(msg)+'</span>'+(desfazer?'<button id="btDesf">Desfazer</button>':'');
+ if(desfazer)$('#btDesf').onclick=()=>{desfazer();el.hidden=true};
+ clearTimeout(tTmr);tTmr=setTimeout(()=>{el.hidden=true},desfazer?7000:2200);
+}
+
+/* ---------------- Mapa ilustrado ---------------- */
+function mapa(o){
+ const W=560,H=430;
+ const pts=[[110,300],[400,252],[170,198],[410,144],[190,90],[390,36]];
+ let d=`M${pts[0][0]} ${pts[0][1]}`;
+ for(let i=1;i<pts.length;i++){const[a,b]=pts[i-1],[x,y]=pts[i];d+=` C ${a+(x-a)*.15} ${b-40}, ${x-(x-a)*.15} ${y+40}, ${x} ${y}`}
+ const est=FASES.map((f,i)=>{
+  const[x,y]=pts[i];const p=o?progFase(o,f.id):0;const r=24,circ=2*Math.PI*r;
+  const dir=x<280;const tx=dir?x+38:x-38,anc=dir?'start':'end';
+  const ps=passos(o);const prim=o?ps.find(s=>s.fase===f.id&&!o.feitos[s.id])||ps.find(s=>s.fase===f.id):null;
+  const g=`<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" stroke="#41c6c8" stroke-opacity=".35" stroke-width="7"/>
+   <circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="#41c6c8" stroke-width="7" stroke-linecap="round" stroke-dasharray="${(p*circ).toFixed(1)} ${circ.toFixed(1)}" transform="rotate(-90 ${x} ${y})"/>
+   <text x="${x}" y="${y+6}" text-anchor="middle" fill="#2b1433" style="font-family:Fraunces,serif;font-size:19px;font-weight:700">${i+1}</text>
+   <text x="${tx}" y="${y-2}" text-anchor="${anc}" fill="#fff">${f.nome}</text>
+   <text class="sub" x="${tx}" y="${y+17}" text-anchor="${anc}" fill="#d9c4de">${o?Math.round(p*100)+'% concluído':f.sub}</text>`;
+  return prim?`<a href="#${prim.id}" aria-label="Fase ${i+1}: ${f.nome}">${g}</a>`:g;
+ }).join('');
+ return `<svg class="mapa" viewBox="0 0 ${W} ${H}" role="img" aria-label="Mapa da jornada: seis fases da ideia ao livro">
+  <defs><linearGradient id="pg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fbf7fc"/><stop offset="1" stop-color="#e9dcee"/></linearGradient></defs>
+  <ellipse cx="280" cy="410" rx="230" ry="14" fill="#000" opacity=".22"/>
+  <path d="M60 372 Q170 342 280 380 L280 408 Q170 372 60 402 Z" fill="#7c3f8c"/>
+  <path d="M500 372 Q390 342 280 380 L280 408 Q390 372 500 402 Z" fill="#6a3279"/>
+  <path d="M66 366 Q170 330 280 368 L280 398 Q170 362 66 392 Z" fill="url(#pg)"/>
+  <path d="M494 366 Q390 330 280 368 L280 398 Q390 362 494 392 Z" fill="#efe4f2"/>
+  <path d="M100 360 Q170 340 250 362 M100 372 Q170 352 250 374 M310 362 Q390 340 460 360 M310 374 Q390 352 460 372" stroke="#c9b3cf" stroke-width="2" fill="none"/>
+  <path d="${d}" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="3" stroke-dasharray="2 10" stroke-linecap="round"/>
+  ${est}
+ </svg>`;
+}
+
+/* ---------------- Barra lateral ---------------- */
+function renderLado(){
+ const o=obra(),h=location.hash.slice(1);
+ if(!o){$('#lado').innerHTML=`<a class="marca" href="#inicio">Oficina do romance</a><p class="hint" style="margin:0 8px">Crie ou abra uma obra para ver as etapas.</p>`;return}
+ const pr=progresso(o);
+ $('#lado').innerHTML=`<a class="marca" href="#inicio">Oficina do romance</a>
+  <div class="obra"><b>${esc(o.titulo)}</b><div class="barra"><i style="width:${pr.pct}%"></i></div><small>${pr.n} de ${pr.t} passos · ${fmt(totalPalavras(o))} palavras</small></div>
+  <nav>
+   <a href="#painel" class="${h==='painel'?'on':''}">Painel da obra</a>
+   ${FASES.map((f,i)=>{const req=passos(o);return `<h4>${i+1}. ${f.nome}</h4>`+PASSOS.filter(p=>p.fase===f.id).map(p=>{const opc=!req.includes(p);return `<a href="#${p.id}" class="${h===p.id?'on':''} ${opc?'opc':''}"><span class="ck ${o.feitos[p.id]?'ok':''}">${o.feitos[p.id]?'✓':''}</span>${esc(titulo(o,p))}${opc?'<em>opcional</em>':''}</a>`}).join('')}).join('')}
+   <h4>Ferramentas</h4>
+   <div class="ferr">
+    <a href="#leitor" class="${h==='leitor'?'on':''}">Ler como PDF</a>
+    <a href="#manuscrito" class="${h==='manuscrito'?'on':''}">Manuscrito</a>
+    <a href="#elenco" class="${h==='elenco'?'on':''}">Personagens</a>
+    <a href="#cenas" class="${h==='cenas'?'on':''}">Quadro de cenas</a>
+    <a href="#biblia" class="${h==='biblia'?'on':''}">Bíblia da obra e backup</a>
+   </div>
+  </nav>`;
+}
+
+/* ---------------- Vistas ---------------- */
+function vInicio(){
+ const lista=Object.values(obras).sort((a,b)=>(b.at||0)-(a.at||0));
+ return `<section class="band"><div class="hero">
+  <div>
+   <h1>Da ideia ao livro, um passo de cada vez</h1>
+   <p>Um caminho guiado para planejar, escrever e revisar sua obra (16 passos para um conto, 23 para um romance), com os ensinamentos de Assis Brasil, Albert Zuckerman, Blake Snyder (Save the Cat) e o método Snowflake ao lado de cada etapa.</p>
+   <form class="nova" id="fNova">
+    <div><label for="nTit">Título da obra</label><input id="nTit" placeholder="Pode ser provisório" required></div>
+    <div><label for="nForma">Forma</label><select id="nForma"><option>Romance</option><option>Novela</option><option>Conto</option></select></div>
+    <div><label for="nMeta">Meta de palavras</label><input id="nMeta" type="number" min="500" step="500" value="80000"></div>
+    <button class="pri" type="submit">Começar nova obra</button>
+   </form>
+  </div>
+  <div>${mapa(null)}</div>
+ </div></section>
+ <div class="wrap">
+  <h2>Minhas obras</h2>
+  ${lista.length?`<div class="grid">${lista.map(o=>{const p=progresso(o);return `<div class="cartao"><h3>${esc(o.titulo)}</h3>
+   <div class="hint">${esc(o.c.forma||'Obra')} · ${fmt(totalPalavras(o))} de ${fmt(o.meta)} palavras</div>
+   <div class="barra" style="margin-top:12px"><i style="width:${p.pct}%"></i></div><div class="hint" style="margin-top:6px">${p.n} de ${p.t} passos concluídos</div>
+   <div class="acoes"><button class="pri sm" data-abrir="${o.id}">Abrir</button><button class="sm" data-excluir="${o.id}">Excluir</button></div></div>`}).join('')}</div>`
+  :`<div class="vazio"><h3>Nenhuma obra ainda</h3><p>Dê um título provisório no formulário acima e comece pelo passo 1. Tudo o que você escrever é salvo automaticamente.</p></div>`}
+  <div class="linha" style="margin-top:22px"><label class="hint" for="impIni" style="margin:0">Tem um backup?</label><input type="file" id="impIni" accept=".json,application/json" style="max-width:320px"></div>
+  <h2 style="margin-top:44px">Como funciona</h2>
+  <div class="grid">
+   <div class="cartao"><h3>Siga o mapa</h3><p class="hint">Seis fases, da ideia à publicação. Cada passo diz o que fazer agora e traz os campos para você preencher.</p></div>
+   <div class="cartao"><h3>Aprenda enquanto faz</h3><p class="hint">Ao lado de cada passo, os ensinamentos dos quatro livros, com a fonte indicada, e perguntas para destravar.</p></div>
+   <div class="cartao"><h3>Ferramentas de escritor</h3><p class="hint">Fichas de personagens, as 15 batidas com posição no livro, quadro de cenas, manuscrito com metas e uma bíblia da obra para exportar.</p></div>
+  </div>
+ </div>`;
+}
+
+function vPainel(o){
+ const pr=progresso(o),ps=passos(o),prox=ps.find(p=>!o.feitos[p.id]);
+ const tot=totalPalavras(o),hojeP=Math.max(0,tot-(o.dia?.d===hoje()?o.dia.base:tot));
+ const bat=BATIDAS.filter(b=>(o.batidas[b.id]||'').trim()).length;
+ return `<section class="band"><div class="hero">
+  <div>
+   <div class="hint">Painel da obra</div>
+   <h1>${esc(o.titulo)}</h1>
+   <p>${o.c.logline?esc(o.c.logline):'Ainda sem logline. Ela nasce no passo 2.'}</p>
+   <div class="barra" style="max-width:420px;margin-top:8px"><i style="width:${pr.pct}%"></i></div>
+   <p class="hint" style="margin-top:8px">${pr.n} de ${pr.t} passos concluídos</p>
+  </div>
+  <div>${mapa(o)}</div>
+ </div></section>
+ <div class="wrap">
+  ${prox?`<div class="continuar"><div><span class="hint">Próximo passo</span><b>${ps.indexOf(prox)+1}. ${esc(titulo(o,prox))}</b></div><a href="#${prox.id}"><button class="pri">Continuar</button></a></div>`
+   :`<div class="continuar"><div><b>Todos os passos concluídos</b><span class="hint">Hora de procurar leitores. Sua bíblia da obra está pronta para exportar.</span></div><a href="#biblia"><button class="pri">Ver bíblia da obra</button></a></div>`}
+  <div class="nums">
+   <div class="num"><b>${fmt(tot)}</b><span>de ${fmt(o.meta)} palavras</span><div class="barra" style="margin-top:8px"><i style="width:${Math.min(100,tot/o.meta*100)}%"></i></div></div>
+   <div class="num"><b>${fmt(hojeP)}</b><span>palavras hoje${o.c.meta_dia?' · meta '+fmt(o.c.meta_dia):''}</span></div>
+   <div class="num"><b>${o.personagens.length}</b><span>personagens</span></div>
+   <div class="num"><b>${o.cenas.length}</b><span>cenas no quadro</span></div>
+   <div class="num"><b>${bat}/15</b><span>batidas preenchidas</span></div>
+  </div>
+  <div class="dois" style="max-width:760px"><div class="campo"><label for="renTit">Título da obra</label><input id="renTit" value="${esc(o.titulo)}"></div><div class="campo"><label for="autor">Autor(a) <span class="hint">· aparece na capa do PDF</span></label><input id="autor" value="${esc(o.autor||'')}"></div></div>
+  <div class="continuar" style="background:var(--soft)"><div><b>Ler a obra como livro</b><span class="hint">Veja o manuscrito ou a bíblia em páginas de PDF e baixe o arquivo.</span></div><a href="#leitor"><button class="pri">Abrir o leitor de PDF</button></a></div>
+ </div>`;
+}
+
+function campoHTML(o,c){
+ const v=c.k==='_meta'?o.meta:(o.c[c.k]??'');
+ const lab=`<label for="f_${c.k}">${esc(c.l)}${c.hint?` <span class="hint">· ${esc(c.hint)}</span>`:''}</label>`;
+ if(c.tipo==='select')return `<div class="campo">${lab}<select id="f_${c.k}" data-k="${c.k}">${c.op.map(x=>`<option ${x===v?'selected':''} value="${esc(x)}">${x||'Escolha…'}</option>`).join('')}</select></div>`;
+ if(c.tipo==='text')return `<div class="campo">${lab}<input id="f_${c.k}" data-k="${c.k}" value="${esc(v)}" placeholder="${esc(c.ph||'')}"></div>`;
+ if(c.tipo==='num')return `<div class="campo">${lab}<input id="f_${c.k}" type="number" min="0" data-k="${c.k}" value="${esc(v)}" placeholder="${esc(c.ph||'')}"></div>`;
+ if(c.tipo==='meta')return `<div class="campo">${lab}<input id="f__meta" type="number" min="500" step="500" data-meta="1" value="${esc(v)}"></div>`;
+ if(c.tipo==='gen')return `<div class="campo"><label>${esc(c.l)} <span class="hint">· ${esc(c.hint)}</span></label><div class="ops">${GEN_SC.map(([n,d])=>`<button type="button" class="op ${v===n?'on':''}" data-gen="${esc(n)}" aria-pressed="${v===n}"><b>${n}</b><span>${d}</span></button>`).join('')}</div></div>`;
+ if(c.tipo==='check'){const st=o.c[c.k]||{};return `<div class="campo"><label>${esc(c.l)}</label>${c.itens.map(([t,s],i)=>`<label class="chk"><input type="checkbox" data-chk="${c.k}" data-i="${i}" ${st[i]?'checked':''}><span>${esc(t)}${s?`<small>${esc(s)}</small>`:''}</span></label>`).join('')}</div>`}
+ const ref=c.ref?`<div class="ref">${o.c[c.ref]?'Da história em cinco frases: '+esc(o.c[c.ref]):''}</div>`:'';
+ const cont=c.max||c.contar?`<div class="cont" data-cont="${c.k}"></div>`:'';
+ return `<div class="campo">${lab}${ref}<textarea id="f_${c.k}" data-k="${c.k}" rows="${c.rows||4}" placeholder="${esc(c.ph||'')}">${esc(v)}</textarea>${cont}</div>`;
+}
+function atualizaCont(k,v){
+ const el=document.querySelector(`[data-cont="${k}"]`);if(!el)return;
+ const p=PASSOS.flatMap(x=>x.campos||[]).find(c=>c.k===k);
+ if(p.max){const n=[...String(v)].length;el.textContent=n+' / '+p.max+' caracteres';el.classList.toggle('over',n>p.max)}
+ else{const n=palavras(v);el.textContent=fmt(n)+' palavras · cerca de '+Math.max(1,Math.round(n/250))+' página(s)'}
+}
+
+function vPasso(o,p){
+ const lista=passos(o),i=lista.indexOf(p),fi=FASES.findIndex(f=>f.id===p.fase),gi=PASSOS.indexOf(p);
+ const ant=i>=0?lista[i-1]:PASSOS[gi-1],prox=i>=0?lista[i+1]:PASSOS.slice(gi+1).find(x=>lista.includes(x));
+ ultimoPasso=p.id;
+ const notaConto=conto(o)&&['primeiro-capitulo','miolo','final','cenas'].includes(p.id)?`<p class="aviso" style="margin:-10px 0 20px">No conto, leia "capítulo" como "parte": tudo vale em escala menor, e o conflito deve aparecer já nas primeiras linhas.</p>`:'';
+ const fontes=[...new Set(p.dicas.map(d=>d.f))];
+ let corpo='';
+ if(p.ferramenta==='personagens')corpo=ferPersonagens(o);
+ else if(p.ferramenta==='batidas')corpo=ferBatidas(o);
+ else if(p.ferramenta==='cenas')corpo=ferCenas(o);
+ else corpo=(p.campos||[]).map(c=>campoHTML(o,c)).join('')+(p.ferramenta==='escrever'?`<a href="#manuscrito"><button class="pri" type="button">Abrir o manuscrito</button></a>`:'');
+ const largo=p.ferramenta==='cenas'||p.ferramenta==='batidas';
+ const ensina=`<div class="ensina"><h3>Ensinamentos</h3>${p.dicas.map(d=>`<div class="dica"><p>${esc(d.t)}</p><span class="chip f" title="${esc(FONTES_LONGAS[d.f])}">${FONTES[d.f]}</span></div>`).join('')}
+  ${p.exemplo?`<div class="ex">${esc(p.exemplo)}</div>`:''}
+  ${p.perguntas?`<p style="margin:16px 0 0;font-weight:600">Perguntas para destravar</p><ul class="pergs">${p.perguntas.map(q=>`<li>${esc(q)}</li>`).join('')}</ul>`:''}</div>`;
+ return `<div class="wrap">
+  <div class="fase-t">Fase ${fi+1} · ${FASES[fi].nome}</div>
+  <div class="cab"><span class="chip">${i>=0?`Passo ${i+1} de ${lista.length}`:`Opcional ${conto(o)?'no conto':''}`}</span>${fontes.map(f=>`<span class="chip f">${FONTES[f]}</span>`).join('')}</div>
+  <h1>${esc(titulo(o,p))}</h1>
+  <p class="porque">${esc(p.porque)}</p>${notaConto}
+  ${largo?`<div class="tarefas"><b>O que fazer agora</b><ol>${p.tarefas.map(t=>`<li>${esc(t)}</li>`).join('')}</ol></div>${corpo}<div style="margin-top:28px">${ensina}</div>`
+  :`<div class="cols"><div><div class="tarefas"><b>O que fazer agora</b><ol>${p.tarefas.map(t=>`<li>${esc(t)}</li>`).join('')}</ol></div>${corpo}</div>${ensina}</div>`}
+  <div class="pe">
+   ${ant?`<a href="#${ant.id}"><button type="button">← ${esc(titulo(o,ant))}</button></a>`:'<a href="#painel"><button type="button">← Painel</button></a>'}
+   <div class="linha">
+    <button type="button" data-feito="${p.id}">${o.feitos[p.id]?'Concluído ✓ (desmarcar)':'Marcar como concluído'}</button>
+    ${prox?`<button class="pri" type="button" data-seguir="${p.id}">Concluir e seguir: ${esc(titulo(o,prox))} →</button>`:`<button class="pri" type="button" data-seguir="${p.id}">Concluir a jornada</button>`}
+   </div>
+  </div>
+ </div>`;
+}
+
+function ferPersonagens(o){
+ const f=(pid,k,l,rows,ph)=>{const v=o.personagens.find(x=>x.id===pid)[k]||'';return rows?`<div class="campo"><label for="p_${pid}_${k}">${l}</label><textarea id="p_${pid}_${k}" rows="${rows}" data-p="${pid}" data-f="${k}" placeholder="${esc(ph||'')}">${esc(v)}</textarea></div>`:`<div class="campo"><label for="p_${pid}_${k}">${l}</label><input id="p_${pid}_${k}" data-p="${pid}" data-f="${k}" value="${esc(v)}" placeholder="${esc(ph||'')}"></div>`};
+ return `<div class="linha" style="margin-bottom:14px"><button class="pri" type="button" id="addPers">Adicionar personagem</button>${o.c.prot_nome&&!o.personagens.some(x=>x.nome===o.c.prot_nome)?`<button type="button" id="addProt">Criar ficha de ${esc(o.c.prot_nome)} (protagonista)</button>`:''}</div>
+ ${o.personagens.length?'':'<div class="vazio">Nenhum personagem ainda. Comece pelo protagonista.</div>'}
+ ${o.personagens.map(p=>`<details class="it" ${p._novo?'open':''}><summary><b>${esc(p.nome||'Sem nome')}</b><span class="chip f">${esc(p.papel||'Papel?')}</span></summary><div class="in">
+  <div class="grupo">Camada 1 · o essencial</div>
+  <div class="dois">${f(p.id,'nome','Nome')}<div class="campo"><label for="p_${p.id}_papel">Papel</label><select id="p_${p.id}_papel" data-p="${p.id}" data-f="papel">${['',...PAPEIS].map(x=>`<option ${x===p.papel?'selected':''} value="${x}">${x||'Escolha…'}</option>`).join('')}</select></div></div>
+  ${f(p.id,'logline','Frase-resumo do personagem',2,'Quem é, o que quer, o que o atrapalha')}
+  <div class="grupo">Camada 2 · o que move</div>
+  ${f(p.id,'questao','Questão essencial',2)}
+  <div class="dois">${f(p.id,'objetivo','Objetivo',2)}${f(p.id,'motivacao','Motivação',2)}</div>
+  <div class="tres">${f(p.id,'arco1','Arco: no início',3)}${f(p.id,'arco2','Arco: no meio',3)}${f(p.id,'arco3','Arco: no fim',3)}</div>
+  <div class="grupo">Camada 3 · a ficha completa</div>
+  <div class="tres">${f(p.id,'fisico','Físico',3)}${f(p.id,'social','Social',3)}${f(p.id,'psico','Psicológico',3)}</div>
+  ${f(p.id,'relacoes','Relacionamentos (família e fora dela)',3)}
+  ${f(p.id,'pov','A história contada do ponto de vista dele',5)}
+  <button type="button" class="sm" data-delpers="${p.id}">Excluir personagem</button>
+ </div></details>`).join('')}`;
+}
+
+function ferBatidas(o){
+ const m=o.meta,pg=Math.max(1,Math.round(m/250));
+ const pos=b=>{const w1=Math.round(m*b.a/100),w2=Math.round(m*b.b/100),p1=Math.max(1,Math.round(pg*b.a/100)),p2=Math.max(1,Math.round(pg*b.b/100));
+  return b.a===b.b?`por volta da palavra ${fmt(w1)} · pág. ${p1}`:`palavras ${fmt(w1)} a ${fmt(w2)} · pág. ${p1} a ${p2}`};
+ return `<p class="hint">Posições calculadas para ${fmt(m)} palavras (cerca de ${fmt(pg)} páginas). Altere a meta no passo 1.</p>
+ <div class="trilho" aria-hidden="true">${ATOS.map((a,i)=>{const L=[0,23,50,77][i],R=[23,50,77,100][i];return `<span style="left:${L}%;width:${R-L}%;opacity:${.55+i*.12}"></span><em style="left:${L}%">${a.n}</em>`}).join('')}</div>
+ ${BATIDAS.map((b,i)=>`<div class="beat"><div class="pos"><b>${i+1}. ${b.n}</b>${pos(b)}</div><div><p class="hint" style="margin-bottom:8px">${b.d}</p><label class="hint" for="bt_${b.id}" style="font-weight:400">O que acontece na sua história</label><textarea id="bt_${b.id}" rows="3" data-b="${b.id}">${esc(o.batidas[b.id]||'')}</textarea></div></div>`).join('')}`;
+}
+
+function ferCenas(o){
+ const card=s=>{const idx=o.cenas.indexOf(s);return `<details class="it" ${s._novo?'open':''}><summary><b>${esc(s.titulo||'Cena sem título')}</b>${s.cap?`<span class="hint">cap. ${esc(s.cap)}</span>`:''}<span class="sinal ${s.virada==='+'?'mais':s.virada==='-'?'menos':''}">${s.virada==='+'?'+':s.virada==='-'?'−':'·'}</span></summary><div class="in">
+  ${cf(s,'titulo','O que acontece (resumo)')}
+  <div class="dois">${cf(s,'cap',parte(o))}${cs(s,'ato','Ato',ATOS.map(a=>[a.id,a.n]))}</div>
+  <div class="dois">${cf(s,'lugar','Onde')}${cf(s,'quando','Quando')}</div>
+  ${cf(s,'pov','Ponto de vista')}
+  ${cf(s,'quer','Quem quer o quê',2)}
+  ${cf(s,'conflito','O conflito (o que se opõe)',2)}
+  ${cs(s,'virada','A situação termina',[['','—'],['+','melhor (+)'],['-','pior (−)']])}
+  ${cf(s,'questao','Pergunta plantada no leitor',2)}
+  ${cs(s,'batida','Batida',[['','—'],...BATIDAS.map(b=>[b.id,b.n])])}
+  ${cf(s,'escaleta','Escaleta: ações e falas principais',6)}
+  <div class="linha"><button type="button" class="sm" data-mov="${s.id}" data-d="-1" ${idx===0?'disabled':''}>Subir</button><button type="button" class="sm" data-mov="${s.id}" data-d="1">Descer</button><button type="button" class="sm" data-delcena="${s.id}">Excluir</button></div>
+ </div></details>`};
+ const cf=(s,k,l,rows)=>rows?`<div class="campo"><label for="c_${s.id}_${k}">${l}</label><textarea id="c_${s.id}_${k}" rows="${rows}" data-s="${s.id}" data-f="${k}">${esc(s[k]||'')}</textarea></div>`:`<div class="campo"><label for="c_${s.id}_${k}">${l}</label><input id="c_${s.id}_${k}" data-s="${s.id}" data-f="${k}" value="${esc(s[k]||'')}"></div>`;
+ const cs=(s,k,l,ops)=>`<div class="campo"><label for="c_${s.id}_${k}">${l}</label><select id="c_${s.id}_${k}" data-s="${s.id}" data-f="${k}">${ops.map(([v,t])=>`<option value="${v}" ${(s[k]||'')===v?'selected':''}>${t}</option>`).join('')}</select></div>`;
+ return `<p class="hint">${o.cenas.length} cena(s) · sugestão para ${esc((o.c.forma||'romance').toLowerCase())}: ${CENAS_SUG[o.c.forma]||CENAS_SUG.Romance}. Clique numa cena para editar; o sinal mostra se a situação termina melhor (+) ou pior (−).</p>
+ <div class="quadro">${ATOS.map(a=>`<div class="col"><h3>${a.n}</h3><p class="hint">${a.d}</p>${o.cenas.filter(s=>(s.ato||'1')===a.id).map(card).join('')}<button type="button" class="sm" data-addcena="${a.id}" style="width:100%">Adicionar cena</button></div>`).join('')}</div>`;
+}
+
+function vManuscrito(o){
+ if(!o.capAtual||!o.capitulos.find(c=>c.id===o.capAtual))o.capAtual=o.capitulos[0]?.id;
+ const c=o.capitulos.find(x=>x.id===o.capAtual);
+ const tot=totalPalavras(o),hojeP=Math.max(0,tot-(o.dia?.d===hoje()?o.dia.base:tot)),md=Number(o.c.meta_dia)||0;
+ return `<div class="wrap">
+  <div class="fase-t">Ferramenta</div><h1>Manuscrito</h1>
+  ${ultimoPasso&&PASSOS.find(p=>p.id===ultimoPasso)?`<a href="#${ultimoPasso}"><button type="button" class="sm">← Voltar ao passo ${esc(titulo(o,PASSOS.find(p=>p.id===ultimoPasso)))}</button></a>`:''}
+  <div class="nums">
+   <div class="num"><b id="mTot">${fmt(tot)}</b><span>de ${fmt(o.meta)} palavras</span><div class="barra" style="margin-top:8px"><i id="mBar" style="width:${Math.min(100,tot/o.meta*100)}%"></i></div></div>
+   <div class="num"><b id="mHoje">${fmt(hojeP)}</b><span>palavras hoje${md?' · meta '+fmt(md):''}</span>${md?`<div class="barra" style="margin-top:8px"><i id="mHojeBar" style="width:${Math.min(100,hojeP/md*100)}%"></i></div>`:''}</div>
+  </div>
+  <div class="manu">
+   <div><div class="caps">${o.capitulos.map(x=>`<a href="#manuscrito" data-cap="${x.id}" class="${x.id===o.capAtual?'on':''}">${esc(x.titulo||'Sem título')}<small data-cw="${x.id}">${fmt(palavras(x.texto))}</small></a>`).join('')}</div>
+    <div class="linha" style="margin-top:10px"><button type="button" class="sm" id="addCap">Novo capítulo</button></div>
+    <p class="aviso">Dica: escreva seguindo o quadro de cenas. Use uma linha em branco entre parágrafos.</p></div>
+   ${c?`<div class="folha"><input class="tit" id="capTit" value="${esc(c.titulo)}" aria-label="Título do capítulo"><textarea id="capTxt" aria-label="Texto do capítulo" placeholder="Comece a escrever…">${esc(c.texto)}</textarea>
+    <div class="linha" style="justify-content:space-between;margin-top:12px"><span class="hint" id="capW">${fmt(palavras(c.texto))} palavras neste capítulo</span><span class="linha"><button type="button" class="sm" data-movcap="-1">Mover para cima</button><button type="button" class="sm" data-movcap="1">Mover para baixo</button><button type="button" class="sm" id="delCap">Excluir capítulo</button></span></div></div>`:'<div class="vazio">Crie um capítulo para começar.</div>'}
+  </div></div>`;
+}
+
+function biblia(o){
+ const L=[],c=o.c,lin=(t,v)=>{if(v&&String(v).trim())L.push('**'+t+':** '+String(v).trim())};
+ L.push('# '+o.titulo,'');
+ for(const f of FASES){
+  if(L.length>2&&L[L.length-2]===''&&L[L.length-1].startsWith('## '))L.splice(-2);
+  L.push('','## '+f.nome);
+  for(const p of PASSOS.filter(x=>x.fase===f.id&&(passos(o).includes(x)||(x.ferramenta==='personagens'&&o.personagens.length)))){
+   if(p.ferramenta==='personagens'){
+    if(!o.personagens.length)continue;
+    L.push('','### Personagens');
+    o.personagens.forEach(x=>{L.push('','#### '+(x.nome||'Sem nome')+(x.papel?' ('+x.papel+')':''));[['Resumo','logline'],['Questão essencial','questao'],['Objetivo','objetivo'],['Motivação','motivacao'],['Arco, início','arco1'],['Arco, meio','arco2'],['Arco, fim','arco3'],['Físico','fisico'],['Social','social'],['Psicológico','psico'],['Relacionamentos','relacoes'],['Do ponto de vista dele','pov']].forEach(([t,k])=>lin(t,x[k]))});
+    continue}
+   if(p.ferramenta==='batidas'){if(!BATIDAS.some(b=>(o.batidas[b.id]||'').trim()))continue;L.push('','### As 15 batidas');BATIDAS.forEach((b,i)=>lin((i+1)+'. '+b.n,o.batidas[b.id]));continue}
+   if(p.ferramenta==='cenas'){if(!o.cenas.length)continue;L.push('','### '+titulo(o,p));let n=0;ATOS.forEach(a=>{const cs=o.cenas.filter(s=>(s.ato||'1')===a.id);if(!cs.length)return;L.push('','#### '+a.n);cs.forEach(s=>{n++;L.push('',n+'. '+(s.titulo||'Cena')+(s.cap?' ('+parte(o).toLowerCase()+' '+s.cap+')':'')+(s.virada==='+'?' · termina melhor':s.virada==='-'?' · termina pior':''));[['Onde','lugar'],['Quando','quando'],['Ponto de vista','pov'],['Quem quer o quê','quer'],['Conflito','conflito'],['Pergunta plantada','questao'],['Escaleta','escaleta']].forEach(([t,k])=>lin(t,s[k]))})});continue}
+   const vs=(p.campos||[]).filter(x=>x.tipo!=='check'&&x.tipo!=='meta'&&(c[x.k]||'').toString().trim());
+   if(!vs.length)continue;
+   L.push('','### '+titulo(o,p));vs.forEach(x=>lin(x.l,c[x.k]));
+  }
+ }
+ return L.join('\n');
+}
+const manuscritoTxt=o=>o.titulo.toUpperCase()+'\n\n'+o.capitulos.map(c=>c.titulo+'\n\n'+(c.texto||'')).join('\n\n\n');
+const nomeArq=o=>(o.titulo||'obra').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^\w-]+/g,'-').replace(/^-|-$/g,'').toLowerCase()||'obra';
+
+function vBiblia(o){
+ return `<div class="wrap"><div class="fase-t">Ferramenta</div><h1>Bíblia da obra</h1>
+  <p class="porque">Tudo o que você planejou, reunido num só documento: ideia, personagens, mundo, batidas e cenas. Leve para um editor de texto, imprima ou mostre a um leitor crítico.</p>
+  <div class="linha" style="margin-bottom:14px"><a href="#leitor"><button class="pri" type="button" data-ler="biblia">Ler em PDF</button></a><button type="button" id="pdfB">Baixar bíblia (.pdf)</button><button type="button" id="pdfL">Baixar livro (.pdf)</button><button type="button" id="cpB">Copiar bíblia</button><button type="button" id="dlB">Baixar bíblia (.md)</button><button type="button" id="dlM">Baixar manuscrito (.txt)</button><button type="button" id="cpM">Copiar manuscrito</button></div>
+  <textarea class="saida" readonly aria-label="Bíblia da obra">${esc(biblia(o))}</textarea>
+  <h2 style="margin-top:36px">Backup</h2>
+  <p class="hint">Seu trabalho é salvo automaticamente. Ainda assim, baixe um backup de vez em quando: ele guarda a obra inteira, inclusive o manuscrito.</p>
+  <div class="linha"><button type="button" id="dlJ">Baixar backup (.json)</button><button type="button" id="cpJ">Copiar backup</button><label class="hint" for="impObra" style="margin:0">Importar backup:</label><input type="file" id="impObra" accept=".json,application/json" style="max-width:300px"></div>
+ </div>`;
+}
+
+/* ---------------- Livro em PDF: diagramação única para a tela e para o arquivo ---------------- */
+const PG={w:148,h:210,mt:20,mb:24,ml:18,mr:18},MM=0.3528;
+const EST={p:{pt:11,lh:1.5,f:'normal'},h1:{pt:18,lh:1.25,f:'bold',antes:8,depois:8},h2:{pt:13,lh:1.3,f:'bold',antes:6,depois:2},h3:{pt:11.5,lh:1.35,f:'bold',antes:3,depois:1},rot:{pt:9.5,lh:1.4,f:'bold',antes:2,depois:0},sum:{pt:11,lh:1.9,f:'normal'}};
+const TROCA={'\u2212':'-','\u2192':'->','\u2190':'<-','\u2713':'x','\u00a0':' '};
+const san=t=>String(t).replace(/[^\x00-\xFF\u2013\u2014\u2018\u2019\u201A\u201C\u201D\u201E\u2020\u2021\u2022\u2026\u2030\u2039\u203A\u20AC\u2122\u0152\u0153\u0160\u0161\u0178\u017D\u017E\u0192]/g,c=>TROCA[c]??'');
+let jsPdfPromessa=null;
+function carregarJsPDF(){
+ if(window.jspdf)return Promise.resolve(true);
+ if(!jsPdfPromessa)jsPdfPromessa=new Promise(ok=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';s.onload=()=>ok(!!window.jspdf);s.onerror=()=>{jsPdfPromessa=null;ok(false)};document.head.append(s);setTimeout(()=>ok(!!window.jspdf),8000)});
+ return jsPdfPromessa;
+}
+function medidor(){
+ if(window.jspdf){const d=new window.jspdf.jsPDF({unit:'mm',format:'a5'});return(t,pt,f)=>{d.setFont('times',f);d.setFontSize(pt);return d.getTextWidth(san(t))}}
+ const c=document.createElement('canvas').getContext('2d');
+ return(t,pt,f)=>{c.font=(f==='bold'?'bold ':'')+pt+'px "Times New Roman",Times,serif';return c.measureText(t).width*MM};
+}
+const paragrafos=t=>String(t||'').split(/\n+/).map(x=>x.trim()).filter(Boolean);
+function quebra(txt,pt,f,maxW,ind,med){
+ const L=[];let cur='';
+ for(const w of String(txt).split(/\s+/).filter(Boolean)){const t=cur?cur+' '+w:w;if(cur&&med(t,pt,f)+(L.length?0:ind)>maxW){L.push(cur);cur=w}else cur=t}
+ if(cur)L.push(cur);return L;
+}
+function blocosLivro(o){
+ const B=[{t:'capa',titulo:o.titulo,sub:o.c.forma||'',autor:o.autor||''}];
+ const caps=o.capitulos.filter(c=>c.texto.trim()||o.capitulos.length===1);
+ if(caps.length>1){B.push({t:'h1',x:'Sumário',topo:10});caps.forEach(c=>B.push({t:'sum',x:c.titulo||'Sem título',cap:c.id}))}
+ caps.forEach(c=>{B.push({t:'quebra'},{t:'h1',x:c.titulo||'Sem título',topo:34,cap:c.id});paragrafos(c.texto).forEach((p,i)=>B.push({t:'p',x:p,ind:i>0}))});
+ return B;
+}
+function blocosBiblia(o){
+ const B=[{t:'capa',titulo:o.titulo,sub:'Bíblia da obra',autor:o.autor||''},{t:'quebra'}];
+ biblia(o).split('\n').forEach(l=>{
+  if(!l.trim()||l.startsWith('# '))return;
+  let m;
+  if(l.startsWith('#### '))B.push({t:'h3',x:l.slice(5)});
+  else if(l.startsWith('### '))B.push({t:'h2',x:l.slice(4)});
+  else if(l.startsWith('## '))B.push({t:'h1',x:l.slice(3)});
+  else if(m=l.match(/^\*\*(.+?):\*\* ?(.*)$/)){B.push({t:'rot',x:m[1]});paragrafos(m[2]).forEach(p=>B.push({t:'p',x:p}))}
+  else B.push({t:/^\d+\. /.test(l)?'h3':'p',x:l});
+ });
+ return B;
+}
+function diagramar(blocos,med,nums){
+ const pages=[],W=PG.w-PG.ml-PG.mr,bot=PG.h-PG.mb;let pg,y;
+ const nova=()=>{pg={linhas:[]};pages.push(pg);y=PG.mt};
+ nova();
+ const mapa={};
+ for(const b of blocos){
+  if(b.t==='capa'){
+   pg.capa=true;let yy=62;
+   quebra(b.titulo,24,'bold',W,0,med).forEach(l=>{pg.linhas.push({x:PG.ml,y:yy,t:l,pt:24,f:'bold',lh:11,w:W,al:'c'});yy+=11});
+   pg.fio=yy+6;
+   if(b.sub)pg.linhas.push({x:PG.ml,y:yy+12,t:b.sub,pt:12,f:'normal',lh:6,w:W,al:'c'});
+   if(b.autor)pg.linhas.push({x:PG.ml,y:PG.h-52,t:b.autor,pt:13,f:'normal',lh:7,w:W,al:'c'});
+   nova();continue}
+  if(b.t==='quebra'){if(pg.linhas.length)nova();continue}
+  const e=EST[b.t],lh=e.pt*MM*e.lh,ind=b.ind?6:0;
+  if(b.topo&&!pg.linhas.length)y=PG.mt+b.topo;else if(e.antes&&pg.linhas.length)y+=e.antes;
+  const ls=b.t==='sum'?[b.x]:quebra(b.x,e.pt,e.f,W-(b.t==='sum'?12:0),ind,med);
+  if(b.t!=='p'&&b.t!=='sum'&&y+lh*(ls.length+2)>bot)nova();
+  if(b.cap&&b.t==='h1')mapa[b.cap]=pages.length;
+  ls.forEach((l,i)=>{
+   if(y+lh>bot)nova();
+   const ln={x:PG.ml+(i===0?ind:0),y,t:l,pt:e.pt,f:e.f,lh,w:W-(i===0?ind:0),j:b.t==='p'&&i<ls.length-1};
+   if(b.t==='sum')ln.dir=nums?String(nums[b.cap]||''):'00';
+   pg.linhas.push(ln);y+=lh;
+  });
+  if(e.depois)y+=e.depois;
+ }
+ if(!pg.linhas.length&&pages.length>1)pages.pop();
+ return{pages,mapa};
+}
+function montarPaginas(o,tipo,med){
+ const B=tipo==='biblia'?blocosBiblia(o):blocosLivro(o);
+ const a=diagramar(B,med);
+ return B.some(b=>b.t==='sum')?diagramar(B,med,a.mapa).pages:a.pages;
+}
+async function gerarPDF(o,tipo){
+ if(!await carregarJsPDF())throw new Error('sem-jspdf');
+ const doc=new window.jspdf.jsPDF({unit:'mm',format:'a5'}),med=medidor(),pages=montarPaginas(o,tipo,med);
+ pages.forEach((pg,i)=>{
+  if(i)doc.addPage();
+  for(const l of pg.linhas){
+   doc.setFont('times',l.f==='bold'?'bold':'normal');doc.setFontSize(l.pt);
+   const base=l.y+l.lh/2+l.pt*MM*0.33,t=san(l.t);
+   if(l.al==='c')doc.text(t,PG.w/2,base,{align:'center'});
+   else if(l.j){const ws=t.split(' '),tw=ws.reduce((s,w)=>s+doc.getTextWidth(w),0),g=ws.length>1?(l.w-tw)/(ws.length-1):0;let x=l.x;ws.forEach(w=>{doc.text(w,x,base);x+=doc.getTextWidth(w)+g})}
+   else doc.text(t,l.x,base);
+   if(l.dir)doc.text(l.dir,PG.w-PG.mr,base,{align:'right'});
+  }
+  if(pg.fio){doc.setDrawColor(150);doc.setLineWidth(.3);doc.line(PG.w*.3,pg.fio,PG.w*.7,pg.fio)}
+  if(!pg.capa){doc.setFont('times','normal');doc.setFontSize(9);doc.text(String(i+1),PG.w/2,PG.h-12,{align:'center'})}
+ });
+ doc.setProperties({title:san(o.titulo)+(tipo==='biblia'?' - Bíblia da obra':''),creator:'Oficina do romance'});
+ return doc;
+}
+let leitorTipo='livro',leitorZoom=0;
+function vLeitor(o){
+ return `<div class="leitor">
+  <div class="barraL">
+   <select id="lTipo" aria-label="O que ler"><option value="livro" ${leitorTipo==='livro'?'selected':''}>O livro (manuscrito)</option><option value="biblia" ${leitorTipo==='biblia'?'selected':''}>A bíblia da obra (planejamento)</option></select>
+   <button type="button" class="sm" id="lMenos" aria-label="Diminuir zoom">−</button><button type="button" class="sm" id="lMais" aria-label="Aumentar zoom">+</button>
+   <span class="pg" id="lPg">Preparando…</span>
+   <button type="button" class="sm pri" id="lPdf">Baixar PDF</button>
+  </div>
+  <div class="paginas" id="paginas"><p class="hint">Montando as páginas…</p></div>
+ </div>`;
+}
+async function montarLeitor(o){
+ await carregarJsPDF();
+ const cx=$('#paginas');if(!cx||location.hash!=='#leitor')return;
+ const pages=montarPaginas(o,leitorTipo,medidor());
+ const base=Math.max(1.6,Math.min(3.6,(cx.clientWidth-24)/PG.w))||3.2,k=base*(1+leitorZoom*0.15);
+ const ln=l=>`<div class="ln ${l.al==='c'?'c':l.j?'j':''}" style="left:${(l.x*k).toFixed(1)}px;top:${(l.y*k).toFixed(1)}px;width:${(l.w*k).toFixed(1)}px;height:${(l.lh*k).toFixed(1)}px;line-height:${(l.lh*k).toFixed(1)}px;font-size:${(l.pt*MM*k).toFixed(2)}px;font-weight:${l.f==='bold'?700:400}">${l.dir?`<span class="nr">${esc(l.dir)}</span>`:''}${esc(l.t)}</div>`;
+ cx.innerHTML=pages.map((pg,i)=>`<div class="pag" data-n="${i+1}" style="width:${(PG.w*k).toFixed(0)}px;height:${(PG.h*k).toFixed(0)}px">${pg.linhas.map(ln).join('')}${pg.fio?`<div class="fio" style="top:${(pg.fio*k).toFixed(1)}px"></div>`:''}${pg.capa?'':`<div class="pnum" style="top:${((PG.h-15)*k).toFixed(1)}px;font-size:${(9*MM*k).toFixed(1)}px">${i+1}</div>`}</div>`).join('');
+ cx.dataset.total=pages.length;atualizaPg();
+}
+function atualizaPg(){
+ const cx=$('#paginas'),el=$('#lPg');if(!cx||!el)return;
+ let atualP=1;cx.querySelectorAll('.pag').forEach(p=>{if(p.getBoundingClientRect().top<window.innerHeight*0.45)atualP=Number(p.dataset.n)});
+ el.textContent='Página '+atualP+' de '+(cx.dataset.total||1);
+}
+window.addEventListener('scroll',()=>{if(location.hash==='#leitor')atualizaPg()},{passive:true});
+let rzTmr;window.addEventListener('resize',()=>{clearTimeout(rzTmr);rzTmr=setTimeout(()=>{if(location.hash==='#leitor'&&obra())montarLeitor(obra())},250)});
+async function baixarPDF(o,tipo){
+ toast('Gerando o PDF…');
+ try{const doc=await gerarPDF(o,tipo);await baixar(nomeArq(o)+(tipo==='biblia'?'-biblia':'')+'.pdf',doc.output('blob'),'application/pdf')}
+ catch(e){toast(e&&e.message==='sem-jspdf'?'Sem conexão para gerar o PDF. Tente de novo com internet.':'Não foi possível gerar o PDF')}
+}
+
+/* ---------------- Render e rotas ---------------- */
+let renderPendente=false;
+function renderSeguro(){const a=document.activeElement;if(a&&a.closest&&a.closest('#vista')&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)){renderPendente=true;return}render()}
+function render(rolar){
+ renderPendente=false;
+ const h=location.hash.slice(1)||'inicio';let o=obra();
+ if(h==='inicio'||!o){$('#vista').innerHTML=vInicio();document.title='Oficina do romance'}
+ else{
+  if(o.dia?.d!==hoje()){o.dia={d:hoje(),base:totalPalavras(o)};marcar(o)}
+  const p=PASSOS.find(x=>x.id===h);
+  $('#vista').innerHTML=p?vPasso(o,p):h==='manuscrito'?vManuscrito(o):h==='biblia'?vBiblia(o):h==='leitor'?vLeitor(o):vPainel(o);
+  if(h==='leitor')montarLeitor(o);
+  document.querySelectorAll('[data-cont]').forEach(el=>atualizaCont(el.dataset.cont,o.c[el.dataset.cont]||''));
+  document.title=o.titulo+' · Oficina do romance';
+ }
+ renderLado();
+ $('#lnkObras').hidden=!o||h==='inicio';
+ document.body.classList.remove('aberto');
+ o=null;p_novo();
+ if(rolar)window.scrollTo(0,0);
+}
+function p_novo(){const o=obra();if(!o)return;o.personagens.forEach(x=>delete x._novo);o.cenas.forEach(x=>delete x._novo)}
+window.addEventListener('hashchange',()=>render(true));
+document.addEventListener('focusout',()=>{if(renderPendente)setTimeout(()=>{if(renderPendente)renderSeguro()},0)});
+
+/* ---------------- Eventos ---------------- */
+const vista=$('#vista');
+vista.addEventListener('input',e=>{
+ const t=e.target,o=obra();if(!o)return;
+ if(t.dataset.k){
+  const ant=o.c[t.dataset.k];o.c[t.dataset.k]=t.value;atualizaCont(t.dataset.k,t.value);
+  if(t.dataset.k==='forma'){
+   if(META_SUG[t.value]&&(o.meta===META_SUG[ant]||!ant)){o.meta=META_SUG[t.value];const m=$('#f__meta');if(m)m.value=o.meta}
+   const ps=passos(o),i=ps.findIndex(p=>p.id==='genero');
+   const btn=document.querySelector('[data-seguir="genero"]');if(btn&&ps[i+1])btn.textContent='Concluir e seguir: '+titulo(o,ps[i+1])+' →';
+   o.capitulos.forEach((c,j)=>{if(/^(Capítulo|Parte) \d+$/.test(c.titulo))c.titulo=parte(o)+' '+(j+1)});
+   renderLado();
+  }
+  marcar(o);return}
+ if(t.dataset.meta){const n=Number(t.value);if(n>0){o.meta=n;marcar(o)}return}
+ if(t.dataset.p){const p=o.personagens.find(x=>x.id===t.dataset.p);p[t.dataset.f]=t.value;marcar(o);
+  if(t.dataset.f==='nome'||t.dataset.f==='papel'){const s=t.closest('details').querySelector('summary');s.querySelector('b').textContent=p.nome||'Sem nome';s.querySelector('.chip').textContent=p.papel||'Papel?'}return}
+ if(t.dataset.s){const s=o.cenas.find(x=>x.id===t.dataset.s);s[t.dataset.f]=t.value;marcar(o);
+  if(t.dataset.f==='ato'){renderSeguroDepois();return}
+  if(['titulo','virada','cap'].includes(t.dataset.f)){const su=t.closest('details').querySelector('summary');su.querySelector('b').textContent=s.titulo||'Cena sem título';const si=su.querySelector('.sinal');si.className='sinal '+(s.virada==='+'?'mais':s.virada==='-'?'menos':'');si.textContent=s.virada==='+'?'+':s.virada==='-'?'−':'·'}return}
+ if(t.dataset.b){o.batidas[t.dataset.b]=t.value;marcar(o);return}
+ if(t.dataset.chk){const st=o.c[t.dataset.chk]||(o.c[t.dataset.chk]={});st[t.dataset.i]=t.checked;marcar(o);return}
+ if(t.id==='renTit'){o.titulo=t.value||'Obra sem título';marcar(o);renderLado();return}
+ if(t.id==='autor'){o.autor=t.value;marcar(o);return}
+ if(t.id==='capTit'||t.id==='capTxt'){
+  const c=o.capitulos.find(x=>x.id===o.capAtual);if(!c)return;
+  if(t.id==='capTit'){c.titulo=t.value;const a=document.querySelector(`.caps a[data-cap="${c.id}"]`);if(a)a.firstChild.textContent=c.titulo||'Sem título'}
+  else{c.texto=t.value;const n=palavras(c.texto),tot=totalPalavras(o),hj=Math.max(0,tot-o.dia.base),md=Number(o.c.meta_dia)||0;
+   $('#capW').textContent=fmt(n)+' palavras neste capítulo';document.querySelector(`[data-cw="${c.id}"]`).textContent=fmt(n);
+   $('#mTot').textContent=fmt(tot);$('#mBar').style.width=Math.min(100,tot/o.meta*100)+'%';$('#mHoje').textContent=fmt(hj);if($('#mHojeBar'))$('#mHojeBar').style.width=Math.min(100,hj/md*100)+'%'}
+  c.at=Date.now();marcar(o,c.id);
+ }
+});
+function renderSeguroDepois(){setTimeout(()=>{document.activeElement&&document.activeElement.blur&&document.activeElement.blur();render()},0)}
+vista.addEventListener('change',e=>{const t=e.target;if(t.id==='lTipo'){leitorTipo=t.value;const o=obra();if(o)montarLeitor(o);return}if(t.id==='impIni'||t.id==='impObra')importar(t);if(t.id==='nForma'){const m=$('#nMeta');if(Object.values(META_SUG).includes(Number(m.value)))m.value=META_SUG[t.value]}});
+
+vista.addEventListener('click',e=>{
+ const b=e.target.closest('button,a[data-cap]');if(!b)return;const o=obra(),d=b.dataset;
+ if(d.abrir){atual=d.abrir;salvarLocal();location.hash='painel';render(true);return}
+ if(d.excluir){const x=obras[d.excluir];delete obras[d.excluir];if(atual===x.id)atual=null;sujo.apagar.push({obra:x.id},...x.capitulos.map(c=>({obra:x.id,cap:c.id})));agendar();render();
+  toast('"'+x.titulo+'" excluída',()=>{obras[x.id]=x;sujo.apagar=sujo.apagar.filter(z=>z.obra!==x.id);marcar(x);x.capitulos.forEach(c=>sujo.caps.add(x.id+'/'+c.id));render()});return}
+ if(!o)return;
+ if(d.gen!==undefined){o.c.tipo_sc=o.c.tipo_sc===d.gen?'':d.gen;marcar(o);document.querySelectorAll('[data-gen]').forEach(x=>{const on=x.dataset.gen===o.c.tipo_sc;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)});return}
+ if(d.feito){o.feitos[d.feito]=!o.feitos[d.feito];marcar(o);render();return}
+ if(d.seguir){o.feitos[d.seguir]=true;marcar(o);const ps=passos(o),gi=PASSOS.findIndex(p=>p.id===d.seguir),nx=PASSOS.slice(gi+1).find(p=>ps.includes(p));location.hash=nx?nx.id:'painel';return}
+ if(b.id==='addPers'||b.id==='addProt'){const p={id:novoId(),nome:b.id==='addProt'?o.c.prot_nome:'',papel:b.id==='addProt'?'Protagonista':'',_novo:true};
+  if(b.id==='addProt')Object.assign(p,{questao:o.c.prot_questao||'',objetivo:o.c.prot_objetivo||'',motivacao:o.c.prot_motivacao||''});
+  o.personagens.push(p);marcar(o);render();const el=document.getElementById('p_'+p.id+'_nome');el&&el.focus();return}
+ if(d.delpers){const i=o.personagens.findIndex(x=>x.id===d.delpers),x=o.personagens[i];o.personagens.splice(i,1);marcar(o);render();toast('Personagem excluído',()=>{o.personagens.splice(i,0,x);marcar(o);render()});return}
+ if(d.addcena){const s={id:novoId(),ato:d.addcena,_novo:true};o.cenas.push(s);marcar(o);render();const el=document.getElementById('c_'+s.id+'_titulo');el&&el.focus();return}
+ if(d.delcena){const i=o.cenas.findIndex(x=>x.id===d.delcena),x=o.cenas[i];o.cenas.splice(i,1);marcar(o);render();toast('Cena excluída',()=>{o.cenas.splice(i,0,x);marcar(o);render()});return}
+ if(d.mov){const s=o.cenas.find(x=>x.id===d.mov),mesmo=o.cenas.filter(x=>(x.ato||'1')===(s.ato||'1')),j=mesmo.indexOf(s),alvo=mesmo[j+Number(d.d)];
+  if(alvo){const a=o.cenas.indexOf(s),bb=o.cenas.indexOf(alvo);[o.cenas[a],o.cenas[bb]]=[o.cenas[bb],o.cenas[a]];s._novo=true;marcar(o);render()}return}
+ if(d.cap){e.preventDefault();o.capAtual=d.cap;marcar(o);render();return}
+ if(b.id==='addCap'){const c={id:novoId(),titulo:parte(o)+' '+(o.capitulos.length+1),texto:'',at:Date.now()};o.capitulos.push(c);o.capAtual=c.id;marcar(o,c.id);render();$('#capTxt')&&$('#capTxt').focus();return}
+ if(b.id==='delCap'){const i=o.capitulos.findIndex(x=>x.id===o.capAtual),c=o.capitulos[i];o.capitulos.splice(i,1);sujo.apagar.push({obra:o.id,cap:c.id});o.capAtual=o.capitulos[Math.max(0,i-1)]?.id;marcar(o);render();
+  toast('Capítulo excluído',()=>{o.capitulos.splice(i,0,c);o.capAtual=c.id;sujo.apagar=sujo.apagar.filter(z=>z.cap!==c.id);c.at=Date.now();marcar(o,c.id);render()});return}
+ if(d.movcap){const i=o.capitulos.findIndex(x=>x.id===o.capAtual),j=i+Number(d.movcap);if(j<0||j>=o.capitulos.length)return;[o.capitulos[i],o.capitulos[j]]=[o.capitulos[j],o.capitulos[i]];marcar(o);render();return}
+ if(d.ler){leitorTipo=d.ler;return}
+ if(b.id==='lMais'||b.id==='lMenos'){leitorZoom=Math.max(-3,Math.min(6,leitorZoom+(b.id==='lMais'?1:-1)));montarLeitor(o);return}
+ if(b.id==='lPdf')return baixarPDF(o,leitorTipo);
+ if(b.id==='pdfB')return baixarPDF(o,'biblia');
+ if(b.id==='pdfL')return baixarPDF(o,'livro');
+ if(b.id==='cpB')return copiar(biblia(o));
+ if(b.id==='dlB')return baixar(nomeArq(o)+'-biblia.md',biblia(o),'text/markdown');
+ if(b.id==='dlM')return baixar(nomeArq(o)+'-manuscrito.txt',manuscritoTxt(o),'text/plain');
+ if(b.id==='cpM')return copiar(manuscritoTxt(o));
+ if(b.id==='dlJ')return baixar(nomeArq(o)+'-backup.json',JSON.stringify({app:'oficina-do-romance',v:1,obra:o},null,1),'application/json');
+ if(b.id==='cpJ')return copiar(JSON.stringify({app:'oficina-do-romance',v:1,obra:o}));
+});
+vista.addEventListener('submit',e=>{
+ if(e.target.id!=='fNova')return;e.preventDefault();
+ const o=novaObra($('#nTit').value.trim(),$('#nForma').value,$('#nMeta').value);
+ o.capitulos.forEach(c=>sujo.caps.add(o.id+'/'+c.id));
+ atual=o.id;marcar(o);location.hash='genero';render(true);
+});
+function importar(inp){
+ const f=inp.files&&inp.files[0];if(!f)return;
+ f.text().then(t=>{
+  const j=JSON.parse(t),o=j&&j.obra;
+  if(!o||!o.id||!Array.isArray(o.capitulos))throw 0;
+  const novo=obras[o.id]?{...o,id:novoId(),titulo:o.titulo+' (importada)'}:o;
+  ['personagens','cenas'].forEach(k=>{if(!Array.isArray(novo[k]))novo[k]=[]});novo.c=novo.c||{};novo.feitos=novo.feitos||{};novo.batidas=novo.batidas||{};
+  obras[novo.id]=novo;atual=novo.id;novo.capitulos.forEach(c=>sujo.caps.add(novo.id+'/'+c.id));marcar(novo);location.hash='painel';render(true);toast('Backup importado');
+ }).catch(()=>toast('Este arquivo não é um backup válido da oficina'));
+}
+$('#btMenu').onclick=()=>document.body.classList.toggle('aberto');
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.body.classList.remove('aberto')});
+
+render();
+status(Object.keys(obras).length?'Salvo neste navegador':'Tudo o que você escrever é salvo automaticamente');
+setTimeout(iniciarNuvem,0);
+}
+</script>
+</body>
+</html>
