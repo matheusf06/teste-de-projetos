@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oficina de escrita</title>
+<meta name="claude:search" content="Oficina de escrita guiada para contos e histórias curtas, em português. A pessoa avança por sete passos: ideia, personagens, mundo e pistas, planilha de cenas com ligações logo/mas, escrita em três camadas, revisão com as regras de mostrar em vez de contar, sentidos, ritmo e diálogo, e o texto final. Parece um caderno de escritor com um editor de texto e checklists, funciona no celular.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Schibsted+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121419);--ink:light-dark(#16181d,#ecebe6);--mut:light-dark(#5b6070,#a0a5b2);
+--line:light-dark(#e2e3e8,#2b2e38);--pan:light-dark(#f3f4f7,#1b1e26);--acc:light-dark(#2346d8,#8fa3ff);
+--band:light-dark(#2346d8,#1a2a7a);--hi:light-dark(#ffe14d,#c9a900);--warn:light-dark(#b8400f,#ff9d70);--ok:light-dark(#18794e,#6fd3a0);
+--serif:"Literata",Georgia,serif;--sans:"Schibsted Grotesk",system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);font-weight:500}
+button:hover{border-color:var(--acc)}
+button.pri{background:var(--acc);color:light-dark(#fff,#0d1020);border-color:var(--acc)}
+button.lnk{border:0;background:none;color:var(--acc);padding:0 6px;text-decoration:underline}
+button.sm{min-height:36px;padding:0 10px;font-size:14px}
+:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+input,select,textarea{width:100%;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+textarea{resize:vertical;min-height:84px;line-height:1.55}
+label{display:block;font-weight:500;margin:14px 0 4px}
+label small,.mut{color:var(--mut);font-weight:400}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.1;margin:0 0 10px}
+h1{font-size:clamp(32px,5vw,48px)}h2{font-size:clamp(24px,3.4vw,32px)}h3{font-size:19px}
+p{margin:0 0 10px}
+em{font-style:italic}
+header{background:var(--band);color:#fff;padding:14px max(4vw,16px) 0}
+header .top{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;max-width:1240px;margin:auto}
+header .brand{font-family:var(--serif);font-size:20px;font-weight:600;background:none;border:0;color:#fff;padding:0}
+header .sync{font-size:13px;opacity:.85}
+.steps{display:flex;gap:4px;overflow-x:auto;max-width:1240px;margin:12px auto 0;scrollbar-width:none}
+.steps button{flex:none;border:0;border-radius:10px 10px 0 0;background:transparent;color:#fff;opacity:.8;font-size:15px;padding:0 14px}
+.steps button b{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;border:1.5px solid currentColor;font-size:13px;margin-right:6px}
+.steps button.on{background:var(--bg);color:var(--ink);opacity:1}
+.steps button.dn b{background:#fff;color:var(--band)}
+main{max-width:1240px;margin:auto;padding:24px max(4vw,16px) 120px}
+.step{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:820px){.step{grid-template-columns:minmax(0,1fr)}}
+.guide{background:var(--pan);border-radius:14px;padding:18px 18px 8px;position:sticky;top:12px}
+@media(max-width:820px){.guide{position:static}}
+.guide h2{font-size:26px}
+.guide .rule{border-left:3px solid var(--acc);padding:4px 0 4px 12px;margin:12px 0}
+.guide .ex{font-family:var(--serif);font-size:15px;color:var(--mut)}
+.guide .ex b{color:var(--ink);font-family:var(--sans);font-size:13px;display:block}
+.card{border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px;background:var(--bg)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:0 16px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{min-height:40px;border-radius:999px;padding:0 14px;font-size:15px}
+.chip.on{background:var(--acc);color:light-dark(#fff,#0d1020);border-color:var(--acc)}
+.nextbar{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:10px max(4vw,16px) calc(10px + env(safe-area-inset-bottom,0px));display:flex;gap:10px;justify-content:space-between;align-items:center;z-index:5}
+.nextbar .miss{font-size:14px;color:var(--mut);flex:1;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:560px){.nextbar .miss{display:none}}
+.todo{list-style:none;padding:0;margin:8px 0}
+.todo li{padding:6px 0 6px 22px;position:relative;font-size:15px}
+.todo li::before{content:"";position:absolute;left:4px;top:14px;width:9px;height:9px;border-radius:50%;background:var(--warn)}
+.todo li.ok::before{background:var(--ok)}
+/* home */
+.hero{background:var(--band);color:#fff;padding:8px max(4vw,16px) 40px}
+.hero .in{max-width:1240px;margin:auto;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:center}
+@media(max-width:820px){.hero .in{grid-template-columns:minmax(0,1fr)}}
+.hero p{font-size:18px;opacity:.92;max-width:34em}
+.path{list-style:none;padding:0;margin:0;counter-reset:s}
+.path li{display:grid;grid-template-columns:36px 1fr;gap:12px;align-items:start;padding:8px 0;position:relative}
+.path li::before{counter-increment:s;content:counter(s);width:32px;height:32px;border-radius:50%;background:#fff;color:var(--band);display:grid;place-items:center;font-weight:700;z-index:1}
+.path li:not(:last-child)::after{content:"";position:absolute;left:15px;top:36px;bottom:-8px;width:2px;background:rgba(255,255,255,.4)}
+.path b{display:block}.path span{opacity:.8;font-size:14px}
+.hero button{background:#fff;color:#1a2a7a;border:0}
+.hero button.ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.7)}
+.stories{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));gap:14px}
+.story h3{margin-bottom:4px}
+.bar{height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin:10px 0}
+.bar i{display:block;height:100%;background:var(--acc)}
+/* scenes */
+.map{display:flex;align-items:flex-end;gap:2px;overflow-x:auto;padding:8px 0 4px;min-height:96px}
+.map .sc{flex:none;width:42px;display:grid;justify-items:center;gap:4px;font-size:12px;color:var(--mut)}
+.map .blk{width:34px;border-radius:6px;background:var(--line)}
+.map .blk.melhor{height:56px;background:var(--ok)}.map .blk.pior{height:22px;background:var(--warn)}.map .blk.igual{height:38px;background:var(--mut)}
+.map .con{flex:none;font-size:11px;font-weight:700;align-self:center;color:var(--acc);width:30px;text-align:center}
+.map .con.bad{color:var(--warn)}
+.scene .hd{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.liga{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:-4px 0 14px 18px;padding-left:14px;border-left:2px dashed var(--line)}
+.liga span{font-size:14px;color:var(--mut)}
+/* editor */
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
+.tabs button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#ed{font-family:var(--serif);font-size:17px;line-height:1.7;min-height:46vh;padding:16px}
+.scard{background:var(--pan);border:0;font-size:15px}
+.tool{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.sens{display:flex;gap:6px;flex-wrap:wrap}
+.sens span{border-radius:999px;padding:4px 12px;font-size:14px;border:1px solid var(--line);color:var(--mut)}
+.sens span.on{background:var(--hi);color:#1a1400;border-color:var(--hi)}
+.rhy{display:flex;align-items:flex-end;gap:2px;height:70px;overflow-x:auto;padding-bottom:2px;border-bottom:1px solid var(--line)}
+.rhy i{flex:none;width:6px;border-radius:2px 2px 0 0;background:var(--mut)}
+.rhy i.s{background:var(--warn)}.rhy i.l{background:var(--acc)}
+.flags{list-style:none;padding:0;margin:8px 0}
+.flags li{padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+.flags q{font-family:var(--serif);background:color-mix(in srgb,var(--hi) 45%,transparent);quotes:none;padding:0 3px;border-radius:3px}
+.flags small{display:block;color:var(--mut)}
+.ai{white-space:pre-wrap;font-size:15px;background:var(--pan);border-radius:12px;padding:14px;margin-top:10px}
+.stat{display:flex;gap:20px;flex-wrap:wrap;margin:6px 0 14px}
+.stat div{font-size:14px;color:var(--mut)}.stat b{display:block;font-size:28px;color:var(--ink);font-family:var(--serif)}
+.check{display:grid;grid-template-columns:28px 1fr;gap:8px;padding:10px 0;border-bottom:1px solid var(--line)}
+.check input{width:22px;height:22px;margin-top:2px}
+.check small{display:block;color:var(--mut)}
+.check .auto{color:var(--acc);font-size:14px}
+.ms{font-family:var(--serif);font-size:18px;line-height:1.8;max-width:38em;margin:auto}
+.ms p{margin:0 0 1em}.ms .sep{text-align:center;color:var(--mut)}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:84px;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;display:flex;gap:12px;align-items:center;z-index:9;max-width:92vw}
+.toast button{min-height:36px;background:transparent;color:var(--hi);border-color:var(--hi)}
+.hide{display:none!important}
+@media(prefers-reduced-motion:no-preference){button{transition:border-color .15s,background .15s}}
+</style>
+</head>
+<body>
+<header id="hd"><div class="top"><button class="brand" data-a="home">Oficina de escrita</button><span class="sync" id="sync">Salvo neste aparelho</span></div><nav class="steps" id="steps"></nav></header>
+<div id="app"><main><p>Carregando…</p></main></div>
+<div id="toast" class="toast hide"></div>
+<script>
+{
+/*ANA*/
+const W=s=>new RegExp('(?<![\\p{L}])(?:'+s+')(?![\\p{L}])','giu');
+const L='\\p{L}*';
+const EMO='trist|feliz|animad|nervos|com medo|assustad|com raiva|irritad|zangad|ansios|preocupad|furios|apavorad|confus|cansad|desesperad|empolgad|chatead|aliviad|envergonhad|frustrad|surpres|incrédul|aterrorizad|emocionad';
+const EMO_RX=EMO.split('|').map(e=>e.includes(' ')?e:e+L).join('|');
+const FLAGS=[
+ {rx:W('(?:estava|estavam|estou|estive|ficou|fiquei|ficaram|ficava|sentia|sentiu|senti|sentiram|parecia|era)\\s+(?:muito\\s+|bem\\s+|tão\\s+|meio\\s+|um pouco\\s+)?(?:'+EMO_RX+')'),k:'contar',m:'Contando a emoção. Mostre pelo corpo, pela ação ou pela fala (regra 1).'},
+ {rx:W('(?:senti|sentiu|sentia|sentindo|sinto)\\s+(?:uma?\\s+|um certo\\s+)?(?:raiva|medo|tristeza|alegria|vergonha|culpa|alívio|saudade|ódio|pavor|angústia)'),k:'contar',m:'A emoção foi nomeada. Que reação física ela causa? Mostre isso (regra 1).'},
+ {rx:W('(?:falou|falei|falava|disse|perguntou|indaguei|respondeu|gritou)\\s+(?:'+EMO_RX+'|furiosamente|calmamente|nervosamente|tristemente)'),k:'contar',m:'A rubrica conta a emoção da fala. Deixe a própria fala e um gesto mostrarem.'},
+ {rx:W('muito|muita|muitos|muitas|bastante|realmente|extremamente|super'),k:'palavra',m:'Intensificador genérico: troque por uma palavra mais precisa e forte (camada 3).'},
+ {rx:W('(?!seme|cleme|deme|some|realmente|extremamente)\\p{L}{3,}mente'),k:'palavra',m:'Advérbio em -mente: muitas vezes um verbo mais forte resolve sozinho.'},
+ {rx:W('e então|e depois|depois disso|aí então|e aí'),k:'logo',m:'Ligação "e então" deixa a ação solta. Dá para ligar por causa (logo) ou conflito (mas)? (regra 2)'},
+ {rx:W('de repente|subitamente|repentinamente|derrepente'),k:'palavra',m:'Surpresa anunciada: deixe a própria ação surpreender o leitor.'},
+ {rx:/^[ \t]*[-–][ \t]?/gm,k:'dialogo',m:'Fala começando com hífen: use o travessão (—). O botão "Corrigir travessões" faz isso.'},
+ {rx:/[.][ \t]*—[ \t]*(?=\p{Ll})/gu,k:'dialogo',m:'Pontuação: antes do travessão que traz "disse", "perguntou"… tire o ponto. Ex.: "Bom recreio, turma — disse a professora."'},
+ {rx:/—[ \t]+(?:Falei|Falou|Falava|Disse|Perguntou|Perguntei|Respondeu|Respondi|Indaguei|Gritou|Gritei|Sussurrou)(?![\p{L}])/gu,k:'dialogo',m:'O verbo de fala depois do travessão começa com letra minúscula: "— falei".'},
+ {rx:/\p{L}[ \t]+—[ \t]*$/gmu,k:'dialogo',m:'Fala cortada: o travessão do corte vai colado na última palavra ("provar—"), regra 7.'}
+];
+const ERR=[['de vagar','devagar'],['nem um de nós|nem um deles|nem um de vocês','nenhum de nós / deles'],['nem uma (?:resposta|palavra|reação|pessoa)','nenhuma'],['a procura de','à procura de'],['não se passava de','não passava de'],['punhe','pune'],['NÂO','NÃO'],['tirara-lo|tira-lo','tirá-lo'],['esta tudo|onde esta|ele esta|ela esta|você esta|isso esta','está'],['não ha|nao ha|ha ninguém|ha alguém','há'],['prestes a irmos','prestes a ir'],['menas','menos'],['concerteza','com certeza'],['derrepente','de repente'],['mais melhor|mais pior','melhor / pior'],['agente (?:vai|foi|estava|tá)','a gente'],['encontra desisti','encontrar, desisti'],['vivida e esplendorosa','vívida'],['magnifico','magnífico'],['serio que','sério que']].map(([a,b])=>({rx:W(a),fix:b}));
+const PRES1=W('sinto|encaro|vejo|ouço|corro|penso|digo|falo|percebo|levanto|abro|sigo|tento|viro');
+const SENSES=[
+ ['Visão','luz|luzes|brilh'+L+'|clar'+L+'|escur'+L+'|sombr'+L+'|cor|cores|vermelh'+L+'|azul|azuis|amarel'+L+'|dourad'+L+'|pálid'+L+'|palid'+L+'|reflet'+L+'|reflex'+L+'|silhuet'+L+'|penumbr'+L+'|cintil'+L+'|ofusc'+L+'|vi|viu|vimos|viram|olh'+L+'|enxerg'+L+'|avist'+L+'|feixe|cinza|negr'+L+'|branc'+L+'|turv'+L+'|borr'+L+'|lâmpad'+L+'|faró'+L],
+ ['Audição','som|sons|ruído'+L+'|barulh'+L+'|ronc'+L+'|silênci'+L+'|grit'+L+'|eco'+L+'|zumbi'+L+'|estal'+L+'|estrond'+L+'|sussurr'+L+'|murmur'+L+'|buzin'+L+'|ouv'+L+'|ouço|range'+L+'|cochich'+L+'|risad'+L+'|chiad'+L+'|gemid'+L+'|música|campainh'+L+'|baque|abafad'+L+'|agud'+L],
+ ['Olfato','cheir'+L+'|odor'+L+'|perfum'+L+'|fedor'+L+'|fedi'+L+'|aroma'+L+'|fumaça|mofo|alvejante|fragrânci'+L+'|podre|sanitária|enxofre'],
+ ['Paladar','gosto|sabor'+L+'|amarg'+L+'|salgad'+L+'|doce|azed'+L+'|paladar|língua|saliva|engol'+L+'|mastig'+L+'|ferrug'+L],
+ ['Tato','frio|fria|frias|frios|gelad'+L+'|quent'+L+'|morn'+L+'|áspe'+L+'|suad'+L+'|suor|molhad'+L+'|úmid'+L+'|pele|toc'+L+'|tate'+L+'|apert'+L+'|press'+L+'|dor|doí'+L+'|arrepi'+L+'|trem'+L+'|formig'+L+'|calor|vento|macio|macia|metálic'+L+'|pesad'+L+'|esmag'+L]
+].map(([n,s])=>({n,rx:new RegExp('^(?:'+s+')$','iu')}));
+const STOP=new Set('aquela aquele aquilo então quando porque porém ainda mesmo sobre entre depois antes sempre nunca estava estavam tinha tinham havia minha minhas meus nossa nosso outra outro outros outras todas todos sendo seria tudo nada isso esse essa este esta para pela pelo pelas pelos como mais muito ainda quase onde agora mesmo apenas também cada algum alguma'.split(' '));
+const sentences=t=>t.split(/(?<=[.!?…])\s+|\n+/).map(s=>s.trim()).filter(s=>/\p{L}/u.test(s));
+const words=t=>t.match(/[\p{L}\p{N}'-]+/gu)||[];
+function analyze(text,opt={}){
+ const t=text||'';const ws=words(t);const sn=sentences(t);
+ const lens=sn.map(s=>words(s).length);
+ const flags=[];
+ const ctx=(i,len)=>{const a=Math.max(0,i-35),b=Math.min(t.length,i+len+35);return{pre:(a>0?'…':'')+t.slice(a,i).replace(/\s+/g,' '),hit:t.slice(i,i+len),post:t.slice(i+len,b).replace(/\s+/g,' ')+(b<t.length?'…':'')}};
+ for(const f of FLAGS){for(const m of t.matchAll(f.rx)){if(!m[0].trim())continue;flags.push({k:f.k,m:f.m,i:m.index,...ctx(m.index,m[0].length)})}}
+ for(const e of ERR){for(const m of t.matchAll(e.rx))flags.push({k:'erro',m:'Possível erro: o certo é "'+e.fix+'".',i:m.index,...ctx(m.index,m[0].length)})}
+ if(opt.pov==='1a'&&opt.tempo==='passado'){for(const m of t.matchAll(PRES1))flags.push({k:'tempo',m:'Verbo no presente numa história contada no passado. Confira o tempo verbal.',i:m.index,...ctx(m.index,m[0].length)})}
+ const paras=t.split(/\n\s*\n|\n/).map(p=>p.trim()).filter(Boolean);
+ let off=0;
+ for(const p of paras){const n=words(p).length;const i=t.indexOf(p,off);off=i+p.length;
+  if(p.startsWith('—')&&n>60)flags.push({k:'dialogo',m:'Fala longa ('+n+' palavras): o personagem está discursando? Pessoas reais interrompem (regra 7).',i,...ctx(i,Math.min(60,p.length))});
+  else if(!p.includes('—')&&n>120)flags.push({k:'info',m:'Bloco longo ('+n+' palavras) sem fala nem respiro: cuidado com o info-dump (regra 3).',i,...ctx(i,Math.min(60,p.length))});
+ }
+ flags.sort((a,b)=>a.i-b.i);
+ for(let k=flags.length-1;k>0;k--)if(flags[k].i===flags[k-1].i)flags.splice(k,1);
+ const senses=SENSES.map(s=>({n:s.n,c:ws.filter(w=>s.rx.test(w)).length}));
+ const falas=(t.match(/^[ \t]*—/gm)||[]).length;
+ const cortes=(t.match(/\p{L}[—–](?=[ \t]*(?:\n|$))/gu)||[]).length;
+ const monos=(t.match(/\*[^*\n]+\*/g)||[]).length;
+ const freq={};for(const w of ws){const k=w.toLowerCase();if(k.length>=5&&!STOP.has(k))freq[k]=(freq[k]||0)+1}
+ const lim=Math.max(4,Math.round(ws.length/220));
+ const reps=Object.entries(freq).filter(([,c])=>c>=lim).sort((a,b)=>b[1]-a[1]).slice(0,8);
+ return{words:ws.length,sent:sn.length,lens,flags,senses,falas,cortes,monos,reps,
+  curtas:lens.filter(n=>n<=7).length,longas:lens.filter(n=>n>=25).length,
+  avg:lens.length?Math.round(lens.reduce((a,b)=>a+b,0)/lens.length):0};
+}
+const fixDashes=t=>t.replace(/^([ \t]*)[-–][ \t]?/gm,'$1— ');
+/*END*/
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Math.random().toString(36).slice(2,9)+Date.now().toString(36).slice(-4);
+const LS='oficina.v1';
+let S={stories:{}};
+try{const r=JSON.parse(localStorage.getItem(LS));if(r&&r.stories)S=r}catch(e){}
+let cur=null,undoBuf=null,aiCtl=null;
+const STEPS=[['ideia','Ideia'],['personagens','Personagens'],['mundo','Mundo e pistas'],['cenas','Cenas'],['escrever','Escrever'],['revisar','Revisar'],['final','Texto final']];
+const LAYERS=[
+ ['Esqueleto','Só as ações e as falas. Frases secas, sem cenário, sem beleza. O objetivo é chegar ao fim da cena sem travar.'],
+ ['Músculos','Volte ao começo e acrescente o cenário e as ações físicas: onde estão? O que as mãos fazem? Coloque os pensamentos em *itálico*.'],
+ ['Pele','Agora os cinco sentidos, palavras precisas no lugar das genéricas e o ritmo: frases longas acalmam, frases curtas. Dão. Tensão.']];
+const norm=s=>{s.idea=s.idea||{};s.chars=s.chars||[];s.world=s.world||{};s.world.fatos=s.world.fatos||[];s.world.pistas=s.world.pistas||[];s.scenes=s.scenes||[];s.review=s.review||{checks:{}};s.review.checks=s.review.checks||{};for(const c of s.scenes){c.layers=c.layers||['','',''];while(c.layers.length<3)c.layers.push('')}s.step=s.step||0;s.at=s.at||0;return s};
+const blank=t=>norm({id:uid(),title:t||'Nova história',created:Date.now(),updated:Date.now(),mode:'novo'});
+const st=()=>S.stories[cur];
+const newScene=s=>({id:uid(),quem:(s.chars.find(c=>c.papel==='Protagonista')||s.chars[0]||{}).nome||'',objetivo:'',obstaculo:'',consequencia:'',saida:'',liga:'',layers:['','',''],layer:0,done:false});
+function getP(o,p){for(const k of p.split('.'))o=o?.[k];return o}
+function setP(o,p,v){const ks=p.split('.');const last=ks.pop();for(const k of ks)o=o[k];o[last]=v}
+const latest=sc=>{for(let i=2;i>=0;i--)if((sc.layers[i]||'').trim())return sc.layers[i];return''};
+const compile=(s,sep)=>s.scenes.map(latest).filter(t=>t.trim()).join(sep?'\n\n* * *\n\n':'\n\n');
+
+/* ---------- saving ---------- */
+let db=null,me=null,remoteOk=false,writing=false,saveT=null;const pend=new Set();
+const sync=t=>{$('#sync').textContent=t};
+function saveLocal(){try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}}
+function touch(){const s=st();if(!s)return;s.updated=Date.now();saveLocal();pend.add(s.id);clearTimeout(saveT);saveT=setTimeout(flush,1200)}
+async function flush(){
+ if(!db||!remoteOk||writing||!pend.size)return;writing=true;
+ try{for(const id of[...pend]){pend.delete(id);const s=S.stories[id];
+  if(s)await db.doc('data/users/'+me+'/'+id).set(JSON.parse(JSON.stringify(s)));else await db.doc('data/users/'+me+'/'+id).delete()}
+  sync('Salvo na sua conta')}catch(e){sync('Salvo neste aparelho (conta indisponível)')}
+ writing=false;if(pend.size)saveT=setTimeout(flush,1500);
+}
+(async()=>{
+ if(!window.claude?.use)return;
+ try{
+  const[d,u]=await Promise.all([claude.use('db'),claude.use('user')]);if(!d||!u)return;
+  const id=await u.id();if(!id)return;db=d;me=id;
+  const tm=setTimeout(()=>sync('Salvo neste aparelho'),10000);
+  const snap=await db.collection('data/users/'+me).get();clearTimeout(tm);
+  let changed=false;const seen=new Set();
+  for(const doc of snap.docs){const r=doc.data();if(!r||!r.id)continue;seen.add(r.id);const l=S.stories[r.id];
+   if(!l||(r.updated||0)>(l.updated||0)){S.stories[r.id]=norm(JSON.parse(JSON.stringify(r)));changed=true}
+   else if((l.updated||0)>(r.updated||0))pend.add(r.id)}
+  remoteOk=!snap.metadata?.fromCache;
+  if(remoteOk)for(const k in S.stories)if(!seen.has(k))pend.add(k);
+  saveLocal();sync('Salvo na sua conta');
+  if(changed&&!document.activeElement?.matches('input,textarea'))render();
+  flush();
+ }catch(e){}
+})();
+
+/* ---------- helpers for views ---------- */
+const fld=(b,lab,ph,area,hint)=>{const v=getP(st(),b)??'';return`<label for="f-${b}">${lab}${hint?` <small>${hint}</small>`:''}</label>`+(area?`<textarea id="f-${b}" data-b="${b}" placeholder="${esc(ph)}" rows="${area===true?3:area}">${esc(v)}</textarea>`:`<input id="f-${b}" data-b="${b}" placeholder="${esc(ph)}" value="${esc(v)}">`)};
+const chips=(b,opts)=>{const v=getP(st(),b)||'';return`<div class="chips">${opts.map(([k,t])=>`<button class="chip${v===k?' on':''}" data-a="pick" data-b="${b}" data-v="${k}">${t}</button>`).join('')}</div>`};
+const ex=(lab,txt)=>`<p class="ex"><b>${lab}</b>${txt}</p>`;
+const todo=list=>list.length?`<ul class="todo">${list.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:'<ul class="todo"><li class="ok">Tudo certo por aqui. Pode seguir.</li></ul>';
+const italic=t=>esc(t).replace(/\*([^*\n]+)\*/g,'<em>$1</em>');
+
+function missing(i){const s=st(),d=s.idea,m=[];
+ if(i===0){if(!d.premissa)m.push('Escreva a premissa em uma frase.');if(!d.quer)m.push('Diga o que o protagonista quer.');if(!d.impede)m.push('Diga o que o impede.');if(!d.mentira)m.push('Qual mentira ele acredita? Sem isso o final não tem virada interna.');if(!d.muda)m.push('Como ele termina diferente?');if(!d.pov||!d.tempo)m.push('Escolha o narrador e o tempo verbal.')}
+ if(i===1){if(!s.chars.length)m.push('Crie pelo menos o protagonista.');for(const c of s.chars){if(!c.subversao)m.push((c.nome||'Personagem')+': falta o detalhe que quebra o clichê.');if(c.papel==='Protagonista'&&!c.ferida)m.push((c.nome||'Protagonista')+': falta a ferida (o que aconteceu antes da história).')}}
+ if(i===2){if(!s.world.pistas.length)m.push('Nenhuma pista plantada. Tudo que surpreende no final precisa aparecer antes.');for(const p of s.world.pistas)if(!p.plantar||!p.colher)m.push('Uma pista está sem o "plantar" ou sem o "colher".')}
+ if(i===3){if(s.scenes.length<3)m.push('Planeje pelo menos 3 cenas.');s.scenes.forEach((c,k)=>{if(!c.obstaculo)m.push(`Cena ${k+1}: sem obstáculo, a cena não anda.`);if(k<s.scenes.length-1&&(!c.liga||c.liga==='entao'))m.push(`Cena ${k+1} → ${k+2}: ligue com "logo" ou "mas".`)});if(s.scenes.length>2&&!s.scenes.some(c=>c.liga==='mas'))m.push('Nenhum "mas": a história não tem viradas.')}
+ if(i===4){s.scenes.forEach((c,k)=>{if(!c.done)m.push(`Cena ${k+1} ainda não foi marcada como pronta.`)})}
+ if(i===5){const n=CHECKS.filter(c=>!s.review.checks[c[0]]).length;if(n)m.push(n+' itens da revisão ainda sem marcar.')}
+ return m}
+
+/* ---------- views ---------- */
+function vHome(){
+ const list=Object.values(S.stories).sort((a,b)=>b.updated-a.updated);
+ return`<section class="hero"><div class="in"><div>
+ <h1>Do primeiro rascunho ao texto pronto, um passo de cada vez.</h1>
+ <p>Responda perguntas curtas, monte a planilha de cenas, escreva em três camadas e revise com as sete regras. O site guarda tudo enquanto você escreve.</p>
+ <div class="row" style="margin-top:18px"><button data-a="new">Começar uma história</button><button class="ghost" data-a="revnew">Revisar um texto pronto</button></div>
+ <div id="newbox" class="hide" style="margin-top:16px;max-width:520px"></div>
+ </div><ol class="path">${[['Ideia','premissa, desejo, obstáculo e a mentira do personagem'],['Personagens','arquétipo e o detalhe que quebra o clichê'],['Mundo e pistas','o que revelar sem aula e o que plantar para o final'],['Cenas','quem, objetivo, obstáculo, consequência, ligados por logo e mas'],['Escrever','esqueleto, músculos e pele, cena por cena'],['Revisar','mostrar, sentidos, ritmo, diálogo, monólogo'],['Texto final','tudo junto, pronto para copiar']].map(([a,b])=>`<li><div><b>${a}</b><span>${b}</span></div></li>`).join('')}</ol></div></section>
+ <main><div class="row" style="justify-content:space-between"><h2>Suas histórias</h2><div class="row"><button class="sm" data-a="ex1">Abrir exemplo: a história do Carlos</button><button class="sm" data-a="ex2">Abrir exemplo: Loira do banheiro</button></div></div>
+ ${list.length?`<div class="stories">${list.map(s=>{norm(s);const done=s.scenes.filter(c=>c.done).length;const w=words(compile(s)).length;return`<div class="card story"><h3>${esc(s.title)}</h3>
+ <div class="mut">Passo ${s.step+1} de 7: ${STEPS[s.step][1]} · ${s.scenes.length} cenas · ${w} palavras</div>
+ <div class="bar"><i style="width:${Math.round((s.step+(s.scenes.length?done/s.scenes.length:0))/7*100)}%"></i></div>
+ <div class="row"><button class="pri sm" data-a="open" data-id="${s.id}">Continuar</button><button class="sm lnk" data-a="del" data-id="${s.id}">Apagar</button></div></div>`}).join('')}</div>`
+ :`<div class="card"><p>Nenhuma história ainda. Comece uma nova acima ou abra um dos exemplos para ver como o caminho funciona com textos reais.</p></div>`}
+ <div class="card" style="margin-top:20px"><h3>Cópia de segurança</h3><p class="mut">Guarde um arquivo com todas as histórias, ou traga de volta um que você salvou.</p>
+ <div class="row"><button class="sm" data-a="backup">Copiar cópia de segurança</button><button class="sm dl hide" data-a="backupdl">Baixar arquivo .json</button><label class="sm" style="margin:0"><span class="mut">Restaurar:</span> <input type="file" id="imp" accept=".json,application/json" style="width:auto;border:0;padding:6px 0"></label></div></div>
+ </main>`}
+
+function vIdeia(){return`<div class="step"><aside class="guide"><h2>A ideia</h2>
+ <p>Antes de escrever uma linha, responda em frases curtas. Se travar em alguma, pule e volte depois.</p>
+ <div class="rule">A premissa cabe numa frase: <em>Quando [algo acontece], [alguém] precisa [objetivo], mas [obstáculo], senão [o que perde].</em></div>
+ ${ex('Exemplo','Quando bate o carro voltando bêbado para casa, Carlos, que culpa Deus pela morte da esposa, é levado por um alienígena numa viagem pelo universo, mas a busca por Deus termina num vazio absoluto.')}
+ <div class="rule">Toda boa história tem duas camadas: o que o personagem <b>quer</b> (fora) e a <b>mentira</b> em que acredita (dentro). O final é quando a mentira cai.</div></aside>
+ <section class="work"><div class="card">${fld('title','Título provisório','Pode mudar depois')}
+ ${fld('idea.livre','Despeje a ideia como vier','Escreva tudo o que você já imaginou, sem ordem…',5,'rascunho livre')}
+ ${fld('idea.premissa','Em uma frase: sobre o que é a história?','Quando…, … precisa…, mas…',2)}</div>
+ <div class="card grid2">
+ ${fld('idea.quem','Quem é o protagonista?','Nome e uma característica')}
+ ${fld('idea.quer','O que ele quer?','O objetivo que dá para ver de fora')}
+ ${fld('idea.impede','O que o impede?','Pessoa, lugar, ele mesmo…')}
+ ${fld('idea.risco','O que ele perde se falhar?','O que está em jogo')}
+ ${fld('idea.mentira','Em que mentira ele acredita?','Ex.: Deus me abandonou')}
+ ${fld('idea.muda','Como ele termina? O que mudou?','A virada interna')}
+ ${fld('idea.sentimento','O que o leitor deve sentir no fim?','Ex.: um nó na garganta')}
+ ${fld('idea.final','A última imagem da história','O que o leitor vê ao fechar')}</div>
+ <div class="card"><label>Quem conta a história?</label>${chips('idea.pov',[['1a','Eu (1ª pessoa)'],['3a','Ele/ela (3ª pessoa)']])}
+ <label>Em que tempo?</label>${chips('idea.tempo',[['passado','Passado: corri, vi'],['presente','Presente: corro, vejo']])}
+ <p class="mut" style="margin-top:10px">Escolha agora e mantenha até o fim. A revisão avisa quando um verbo escapar.</p></div></section></div>`}
+
+const ARQ=['O herói','O mentor sábio','O guerreiro','O vilão impiedoso','O mago idoso','O monstro','O trapaceiro','O inocente','O rebelde','O cuidador','O cético','Outro'];
+function vPers(){const s=st();return`<div class="step"><aside class="guide"><h2>Personagens</h2>
+ <p>Comece pelo molde que o leitor já conhece e acrescente um detalhe que quebra a expectativa.</p>
+ <div class="rule"><b>Regra 6 · Subversão de arquétipos.</b></div>
+ ${ex('O clichê','O grande dragão guardava uma montanha de ouro.')}${ex('A subversão','O dragão milenar não dava a mínima para ouro. Colecionava selos postais antigos.')}
+ <div class="rule"><b>Regra 5 · Monólogo interior.</b> Escreva um pensamento típico do personagem. Ele vai virar a voz dele nas cenas.</div>
+ ${ex('Exemplo','<em>Eu não tenho coragem de tirá-lo de lá.</em>')}</aside>
+ <section class="work">${s.chars.map((c,i)=>`<div class="card"><div class="row" style="justify-content:space-between"><h3>${esc(c.nome)||'Personagem '+(i+1)}</h3><button class="sm lnk" data-a="delchar" data-i="${i}">Remover</button></div>
+ <div class="grid2">${fld(`chars.${i}.nome`,'Nome','')}
+ <div><label for="f-chars.${i}.papel">Papel</label><select id="f-chars.${i}.papel" data-b="chars.${i}.papel">${['Protagonista','Antagonista','Aliado','Outro'].map(o=>`<option${c.papel===o?' selected':''}>${o}</option>`).join('')}</select></div>
+ <div><label for="f-chars.${i}.arq">Arquétipo (o molde)</label><select id="f-chars.${i}.arq" data-b="chars.${i}.arq"><option value="">Escolha…</option>${ARQ.map(o=>`<option${c.arq===o?' selected':''}>${o}</option>`).join('')}</select></div>
+ ${fld(`chars.${i}.cliche`,'O que o leitor espera dele','O clichê')}</div>
+ ${fld(`chars.${i}.subversao`,'O detalhe que quebra o clichê','O que ninguém espera…',2,'regra 6')}
+ <div class="grid2">${fld(`chars.${i}.desejo`,'O que ele quer','')}${fld(`chars.${i}.ferida`,'A ferida','O que aconteceu antes da história')}</div>
+ ${fld(`chars.${i}.voz`,'Um pensamento dele, com as palavras dele','Esse miserável tá achando que eu sou um pombo?',2,'regra 5')}</div>`).join('')}
+ <button class="pri" data-a="addchar">Adicionar personagem</button></section></div>`}
+
+function vMundo(){const s=st(),w=s.world,opts=k=>`<option value="">Cena…</option>`+s.scenes.map((c,j)=>`<option value="${j+1}"${String(k)===String(j+1)?' selected':''}>Cena ${j+1}</option>`).join('');
+ return`<div class="step"><aside class="guide"><h2>Mundo e pistas</h2>
+ <p>Duas listas curtas: o que o leitor precisa saber, e o que você precisa esconder à vista.</p>
+ <div class="rule"><b>Regra 3 · Exposição orgânica.</b> Cada fato entra por uma fala ou ação, nunca por uma aula.</div>
+ ${ex('Info-dump','Nesta vila, o recurso mais importante é o Elixir Negro.')}${ex('Orgânico','"Poupe esses barris! Sem elixir os muros não seguram."')}
+ <div class="rule"><b>Plantar e colher.</b> Tudo que surpreende no final precisa ter aparecido antes, discreto. Se algo só aparece no fim, o leitor sente que foi trapaça.</div>
+ ${ex('Exemplo','Plantar: o casaco dela no banco do passageiro (cena 1). Colher: descobrimos que ela morreu (cena 9).')}</aside>
+ <section class="work"><div class="card">${fld('world.regras','Regras do mundo','Como funciona este lugar? O que é possível e o que não é?',4,'se o mundo for o nosso, deixe em branco')}</div>
+ <div class="card"><h3>Fatos a revelar</h3><p class="mut">O que o leitor precisa descobrir, e por qual fala ou ação.</p>
+ ${w.fatos.map((f,i)=>`<div class="grid2" style="border-top:1px solid var(--line);margin-top:10px">${fld(`world.fatos.${i}.fato`,'Fato','O que o leitor precisa saber')}${fld(`world.fatos.${i}.como`,'Como aparece','A fala ou ação que revela')}
+ <div class="row" style="align-items:end"><div style="flex:1"><label for="f-world.fatos.${i}.cena">Em que cena</label><select id="f-world.fatos.${i}.cena" data-b="world.fatos.${i}.cena">${opts(f.cena)}</select></div><button class="sm lnk" data-a="dellist" data-l="world.fatos" data-i="${i}">Remover</button></div></div>`).join('')}
+ <button class="sm" data-a="addlist" data-l="world.fatos" style="margin-top:12px">Adicionar fato</button></div>
+ <div class="card"><h3>Pistas: plantar e colher</h3>
+ ${w.pistas.map((p,i)=>`<div class="grid2" style="border-top:1px solid var(--line);margin-top:10px">${fld(`world.pistas.${i}.plantar`,'Plantar (o detalhe discreto)','')}${fld(`world.pistas.${i}.colher`,'Colher (o que ele revela depois)','')}
+ <div class="row"><select aria-label="Cena onde planta" data-b="world.pistas.${i}.cp" style="flex:1">${opts(p.cp)}</select><span class="mut">→</span><select aria-label="Cena onde colhe" data-b="world.pistas.${i}.cc" style="flex:1">${opts(p.cc)}</select><button class="sm lnk" data-a="dellist" data-l="world.pistas" data-i="${i}">Remover</button></div></div>`).join('')}
+ <button class="sm" data-a="addlist" data-l="world.pistas" style="margin-top:12px">Adicionar pista</button></div></section></div>`}
+
+const LIGA=[['logo','Logo… (por causa disso)'],['mas','Mas… (algo atrapalha)'],['entao','E então… (sem ligação)']];
+function vCenas(){const s=st(),n=s.scenes.length;
+ const map=s.scenes.map((c,i)=>`<div class="sc"><div class="blk ${c.saida||''}" title="${esc(c.objetivo)}"></div>${i+1}</div>`+(i<n-1?`<div class="con${!c.liga||c.liga==='entao'?' bad':''}">${c.liga==='logo'?'LOGO':c.liga==='mas'?'MAS':'?'}</div>`:'')).join('');
+ return`<div class="step"><aside class="guide"><h2>Planilha de cenas</h2>
+ <p>Cada cena é uma tentativa: alguém quer algo, algo impede, e isso gera uma consequência que vira o objetivo da próxima cena.</p>
+ <div class="rule"><b>Regra 2 · Logo / Mas.</b> Entre uma cena e outra só existem duas ligações boas: <b>logo</b> (consequência) ou <b>mas</b> (conflito). "E então" é sinal de cena solta.</div>
+ <div class="rule"><b>Como ele sai da cena?</b> Melhor ou pior do que entrou. Se todas as cenas terminam iguais, a história fica plana. No mapa ao lado, verde é melhor, laranja é pior.</div>
+ ${ex('Exemplo','Carlos quer voltar para casa. Mas perde o controle do carro. Logo, bate numa árvore e precisa de ajuda.')}</aside>
+ <section class="work">${n?`<div class="card"><h3>Mapa da história</h3><div class="map">${map}</div><p class="mut" style="margin:0">Altura: como o personagem sai da cena. Entre as cenas, a ligação.</p></div>`:''}
+ ${s.scenes.map((c,i)=>`<div class="card scene"><div class="hd"><h3>Cena ${i+1}</h3><div class="row"><button class="sm" data-a="mv" data-i="${i}" data-d="-1" aria-label="Subir cena"${i?'':' disabled'}>↑</button><button class="sm" data-a="mv" data-i="${i}" data-d="1" aria-label="Descer cena"${i<n-1?'':' disabled'}>↓</button><button class="sm lnk" data-a="delscene" data-i="${i}">Remover</button></div></div>
+ <div class="grid2">${fld(`scenes.${i}.quem`,'Quem está na cena?','')}${fld(`scenes.${i}.objetivo`,'Qual o objetivo?','O que ele quer nesta cena',2)}${fld(`scenes.${i}.obstaculo`,'O que o impede?','O obstáculo',2)}${fld(`scenes.${i}.consequencia`,'Qual a consequência?','O resultado do obstáculo',2)}</div>
+ <label>Ele sai da cena…</label>${chips(`scenes.${i}.saida`,[['melhor','Melhor'],['igual','Igual'],['pior','Pior']])}</div>
+ ${i<n-1?`<div class="liga"><span>Cena ${i+2} começa com:</span>${chips(`scenes.${i}.liga`,LIGA)}</div>`:''}`).join('')}
+ <button class="pri" data-a="addscene">Adicionar cena</button></section></div>`}
+
+function anaHTML(a,full){
+ const groups={contar:'Mostrar em vez de contar',palavra:'Palavras genéricas',logo:'Ligações soltas',dialogo:'Diálogo',info:'Exposição',erro:'Português',tempo:'Tempo verbal'};
+ const fl=full?a.flags:a.flags.slice(0,12);
+ return`<div class="stat"><div><b>${a.words}</b>palavras</div><div><b>${a.sent}</b>frases</div><div><b>${a.avg}</b>palavras por frase</div><div><b>${a.falas}</b>falas</div><div><b>${a.monos}</b>pensamentos</div></div>
+ <label>Sentidos usados <small>estimativa por palavras-chave</small></label><div class="sens">${a.senses.map(x=>`<span class="${x.c?'on':''}">${x.n}${x.c?' · '+x.c:''}</span>`).join('')}</div>
+ <label>Ritmo <small>cada barra é uma frase · laranja curtas (tensão) · azul longas (calma)</small></label>
+ <div class="rhy">${a.lens.map(n=>`<i class="${n<=7?'s':n>=25?'l':''}" style="height:${Math.max(4,Math.min(100,n*3))}%"></i>`).join('')}</div>
+ ${a.reps.length?`<label>Palavras repetidas</label><p class="mut">${a.reps.map(([w,c])=>esc(w)+' ('+c+')').join(' · ')}</p>`:''}
+ ${fl.length?`<label>Pontos para olhar <small>${a.flags.length} no total</small></label><ul class="flags">${fl.map(f=>`<li><small>${groups[f.k]}</small>${esc(f.pre)}<q>${esc(f.hit)}</q>${esc(f.post)}<small>${esc(f.m)}</small></li>`).join('')}</ul>${!full&&a.flags.length>12?'<p class="mut">A lista completa aparece na revisão.</p>':''}`:'<p class="mut" style="margin-top:10px">Nenhum alerta automático.</p>'}`}
+
+function vEscrever(){const s=st();
+ if(!s.scenes.length)return`<div class="card"><h2>Ainda não há cenas</h2><p>Planeje as cenas primeiro: o editor usa a planilha para guiar cada parte.</p><button class="pri" data-a="go" data-s="3">Ir para a planilha de cenas</button></div>`;
+ const i=Math.min(s.at,s.scenes.length-1),c=s.scenes[i],L=c.layer||0,prev=i?s.scenes[i-1].liga:'';
+ return`<div class="row" style="margin-bottom:12px">${s.scenes.map((x,j)=>`<button class="chip${j===i?' on':''}" data-a="scene" data-i="${j}">${x.done?'✓ ':''}Cena ${j+1}</button>`).join('')}</div>
+ <div class="step"><aside class="guide"><h2>Cena ${i+1}</h2>
+ <p>${prev==='logo'?'<b>Logo:</b> esta cena é consequência da anterior. ':prev==='mas'?'<b>Mas:</b> esta cena começa com algo dando errado. ':''}<b>${esc(c.quem)||'O personagem'}</b> quer <b>${esc(c.objetivo)||'…'}</b>.</p>
+ <p>O que impede: <b>${esc(c.obstaculo)||'…'}</b></p><p>Termina com: <b>${esc(c.consequencia)||'…'}</b></p>
+ <div class="rule"><b>Camada ${L+1} · ${LAYERS[L][0]}.</b> ${LAYERS[L][1]}</div>
+ ${L===2?'<div class="rule">Leia em voz alta. Onde você tropeçar, o leitor também tropeça.</div>':''}</aside>
+ <section class="work"><div class="tabs">${LAYERS.map((l,j)=>`<button data-a="layer" data-i="${j}" class="${j===L?'on':''}">${j+1}. ${l[0]}</button>`).join('')}</div>
+ <div class="tool"><button class="sm" data-a="ins" data-t="— ">Travessão —</button><button class="sm" data-a="wrap">*Pensamento*</button><button class="sm" data-a="dash">Corrigir travessões</button><button class="sm" data-a="ai" data-k="cena">Pedir uma leitura desta cena</button></div>
+ <textarea id="ed" data-b="scenes.${i}.layers.${L}" data-live="1" aria-label="Texto da cena ${i+1}, camada ${LAYERS[L][0]}" placeholder="${L===0?'Ex.: Dirigi rápido. Perdi o controle. Bati na árvore.':''}">${esc(c.layers[L])}</textarea>
+ <div id="aibox"></div>
+ <div class="row" style="margin:12px 0">${L<2?`<button class="pri" data-a="layer" data-i="${L+1}">Próxima camada: ${LAYERS[L+1][0]}</button>`:`<button class="pri" data-a="scenedone">Cena pronta${i<s.scenes.length-1?', ir para a cena '+(i+2):''}</button>`}</div>
+ <div class="card" id="ana">${anaHTML(analyze(c.layers[L],s.idea))}</div></section></div>`}
+
+const CHECKS=[
+ ['mostrar','1. Mostrei em vez de contar','As emoções aparecem no corpo, na ação e na fala, e não em "estava triste".',a=>{const n=a.flags.filter(f=>f.k==='contar').length;return n?n+' trechos contando emoção':'nenhum trecho contando emoção encontrado'}],
+ ['logo','2. Cada cena se liga por logo ou mas','Nada acontece "e então". Uma coisa causa a outra ou atrapalha a outra.',(a,s)=>{const b=s.scenes.slice(0,-1).filter(c=>!c.liga||c.liga==='entao').length;const t=a.flags.filter(f=>f.k==='logo').length;return`${b} ligações soltas na planilha · ${t} "e então" no texto`}],
+ ['expo','3. O mundo aparece sem aula','Os fatos entram por falas e ações, sem parágrafos de explicação.',a=>{const n=a.flags.filter(f=>f.k==='info').length;return n?n+' blocos longos sem fala':'nenhum bloco suspeito'}],
+ ['sentidos','4. Usei os cinco sentidos','Não só a visão: som, cheiro, gosto, toque.',a=>`${a.senses.filter(x=>x.c).length} de 5 sentidos: `+a.senses.filter(x=>!x.c).map(x=>x.n).join(', ')+(a.senses.every(x=>x.c)?'todos presentes':' faltando')],
+ ['mono','5. O leitor ouve a voz de dentro','Pensamentos diretos em itálico mostram o que o personagem não diz.',a=>a.monos+' pensamentos em itálico'],
+ ['arq','6. Os personagens fogem do clichê','Cada um tem um detalhe que ninguém espera.',(a,s)=>{const n=s.chars.filter(c=>!c.subversao).length;return s.chars.length?(n?n+' personagens sem subversão':'todos têm subversão'):'nenhum personagem cadastrado'}],
+ ['dialogo','7. Os diálogos têm corte e ritmo','Falas curtas, interrupções com o travessão colado, ninguém discursa.',a=>`${a.falas} falas · ${a.cortes} cortes · `+a.flags.filter(f=>f.k==='dialogo').length+' alertas'],
+ ['camadas','Camadas: ritmo das frases','Frases curtas na ação, longas na calma.',a=>`${a.curtas} frases curtas · ${a.longas} longas`],
+ ['pov','Narrador e tempo verbal iguais do início ao fim','',(a,s)=>{const d=s.idea;const t=a.flags.filter(f=>f.k==='tempo').length;return(d.pov?(d.pov==='1a'?'1ª pessoa':'3ª pessoa')+', '+(d.tempo||'tempo não escolhido'):'escolha no passo Ideia')+(t?' · '+t+' verbos no presente':'')}],
+ ['pistas','Tudo que surpreende foi plantado antes','',(a,s)=>{const p=s.world.pistas;return p.length?p.filter(x=>x.plantar&&x.colher).length+' de '+p.length+' pistas completas':'nenhuma pista cadastrada'}],
+ ['final','O final responde à pergunta da premissa','O personagem mudou? A mentira caiu? O leitor sente o que você queria?',(a,s)=>s.idea.mentira?'mentira: '+s.idea.mentira:'defina a mentira no passo Ideia'],
+ ['port','Revisei o português','Acentos, crases, "nenhum", "devagar", "está".',a=>{const n=a.flags.filter(f=>f.k==='erro').length;return n?n+' possíveis erros':'nenhum erro comum encontrado'}],
+ ['voz','Li tudo em voz alta','Onde tropeçar, corte ou reescreva.',()=>'']];
+function vRevisar(){const s=st(),t=compile(s),a=analyze(t,s.idea);
+ if(!t.trim())return`<div class="card"><h2>Nada escrito ainda</h2><p>A revisão lê o texto das cenas. Escreva pelo menos uma camada.</p><button class="pri" data-a="go" data-s="4">Ir para Escrever</button></div>`;
+ return`<div class="step"><aside class="guide"><h2>Revisão</h2><p>Leia cada alerta como uma pergunta, não como uma ordem. Às vezes "muito" é a palavra certa.</p>
+ <div class="rule">Marque cada item quando tiver certeza. Os números em azul vêm da leitura automática do texto.</div>
+ <button class="pri" data-a="ai" data-k="tudo" style="width:100%;margin:8px 0 14px">Pedir uma leitura crítica do texto</button></aside>
+ <section class="work"><div id="aibox"></div><div class="card"><h3>Checklist</h3>${CHECKS.map(([k,t,d,f])=>{const au=f(a,s);return`<div class="check"><input type="checkbox" id="ck-${k}" data-b="review.checks.${k}"${s.review.checks[k]?' checked':''}><label for="ck-${k}" style="margin:0">${t}${d?`<small>${d}</small>`:''}${au?`<span class="auto">${esc(au)}</span>`:''}</label></div>`}).join('')}</div>
+ <div class="card">${anaHTML(a,true)}</div>
+ <div class="card">${fld('review.notes','Anotações da revisão','O que mudar na próxima passada…',4)}</div></section></div>`}
+
+function vFinal(){const s=st(),t=compile(s,s.sep);
+ return`<div class="row" style="justify-content:space-between;margin-bottom:16px"><div class="row"><button class="pri" data-a="copy">Copiar texto</button><button class="dl hide" data-a="txt">Baixar .txt</button><button class="sm" data-a="sep">${s.sep?'Tirar':'Pôr'} separadores entre cenas</button></div><span class="mut">${words(t).length} palavras · cerca de ${Math.max(1,Math.round(words(t).length/200))} min de leitura</span></div>
+ <article class="card ms"><h1 style="text-align:center;margin:20px 0 30px">${esc(s.title)}</h1>${t.trim()?t.split(/\n+/).map(p=>p.trim()==='* * *'?'<p class="sep">* * *</p>':`<p>${italic(p)}</p>`).join(''):'<p class="mut">Ainda não há texto. As cenas aparecem aqui conforme você escreve.</p>'}</article>`}
+
+/* ---------- render ---------- */
+const VIEWS=[vIdeia,vPers,vMundo,vCenas,vEscrever,vRevisar,vFinal];
+let dl=null;
+function render(){const s=st();
+ $('#steps').innerHTML=s?STEPS.map(([k,t],i)=>`<button data-a="go" data-s="${i}" class="${i===s.step?'on':''}${i<s.step?' dn':''}"><b>${i+1}</b>${t}</button>`).join(''):'';
+ $('#hd').style.paddingBottom=s?'0':'8px';
+ if(!s){$('#app').innerHTML=vHome();bindImp();showDl();return}
+ const i=s.step,m=missing(i);
+ $('#app').innerHTML=`<main>${VIEWS[i]()}</main><nav class="nextbar"><button data-a="${i?'prev':'home'}">${i?'Voltar':'Início'}</button><span class="miss">${m.length?esc(m[0])+(m.length>1?` (+${m.length-1})`:''):'Tudo certo neste passo'}</span>${i<6?`<button class="pri" data-a="next">Próximo: ${STEPS[i+1][1]}</button>`:'<button data-a="home">Minhas histórias</button>'}</nav>`;
+ if(i<6&&m.length){const g=document.querySelector('.guide');if(g)g.insertAdjacentHTML('beforeend','<h3 style="margin-top:16px">Antes de seguir</h3>'+todo(m))}
+ document.querySelector('.steps .on')?.scrollIntoView({block:'nearest',inline:'center'});
+ showDl();
+}
+function showDl(){if(dl)document.querySelectorAll('.dl').forEach(b=>b.classList.remove('hide'))}
+function go(i){const s=st();s.step=Math.max(0,Math.min(6,i));touch();render();scrollTo(0,0)}
+function toast(msg,undo){const t=$('#toast');t.innerHTML=`<span>${esc(msg)}</span>`+(undo?'<button data-a="undo">Desfazer</button>':'');t.classList.remove('hide');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.add('hide'),6000)}
+function keepUndo(){undoBuf={id:cur,data:JSON.stringify(st()||null),all:cur?null:JSON.stringify(S.stories)}}
+
+let liveT=null;
+function live(){clearTimeout(liveT);liveT=setTimeout(()=>{const e=$('#ed');if(e&&$('#ana'))$('#ana').innerHTML=anaHTML(analyze(e.value,st().idea))},350)}
+
+document.addEventListener('input',e=>{const b=e.target.dataset?.b;if(!b||!st())return;
+ setP(st(),b,e.target.type==='checkbox'?e.target.checked:e.target.value);touch();
+ if(e.target.dataset.live)live();
+ if(b==='title')document.title=e.target.value||'Oficina de escrita';});
+
+async function askAI(kind){
+ const box=$('#aibox');if(!box)return;const s=st();
+ let sample=null;try{sample=await claude.use('sample')}catch(e){}
+ if(!sample){box.innerHTML='<div class="ai">A leitura por IA não está disponível nesta visualização. Os alertas automáticos abaixo continuam funcionando.</div>';return}
+ const c=s.scenes[Math.min(s.at,s.scenes.length-1)];
+ const text=(kind==='cena'?(c?.layers[c.layer||0]||''):compile(s)).slice(0,45000);
+ if(!text.trim()){box.innerHTML='<div class="ai">Escreva alguma coisa primeiro.</div>';return}
+ aiCtl?.abort();aiCtl=new AbortController();
+ box.innerHTML='<div class="ai" id="aiout">Lendo o texto…</div><button class="sm lnk" data-a="aistop">Parar</button>';
+ const d=s.idea;
+ const prompt=`Você é um editor literário brasileiro, gentil e direto, ajudando um escritor iniciante. Ele usa estas técnicas:
+1. Mostrar em vez de contar. 2. Progressão logo/mas (causa ou conflito entre ações). 3. Exposição orgânica (sem info-dump). 4. Ancoragem sensorial (cinco sentidos). 5. Monólogo interior em itálico (*assim*). 6. Subversão de arquétipos. 7. Diálogo dinâmico com cortes (travessão colado).
+Ele escreve em camadas: esqueleto (ações e falas), músculos (cenário e ações físicas), pele (sentidos, palavras precisas, ritmo de frases).
+Premissa: ${d.premissa||'não informada'}. Mentira do protagonista: ${d.mentira||'não informada'}. Narrador: ${d.pov==='1a'?'1ª pessoa':d.pov==='3a'?'3ª pessoa':'não informado'}, tempo ${d.tempo||'não informado'}.
+${kind==='cena'&&c?`Esta é a cena planejada: quem: ${c.quem}; objetivo: ${c.objetivo}; obstáculo: ${c.obstaculo}; consequência: ${c.consequencia}. Camada atual: ${LAYERS[c.layer||0][0]}. Avalie de acordo com o que se espera dessa camada.`:'Este é o texto inteiro até agora.'}
+Texto:
+"""
+${text}
+"""
+Responda em português do Brasil, em texto simples, sem markdown, sem asteriscos de negrito, nesta ordem:
+O QUE FUNCIONA: 2 ou 3 pontos, citando trechos curtos.
+O QUE MELHORAR: 3 a 5 pontos. Para cada um: o trecho entre aspas, qual regra, e uma reescrita curta de exemplo.
+PORTUGUÊS E TEMPO VERBAL: erros que encontrar, com a correção.
+PRÓXIMO PASSO: uma ação concreta.
+Não reescreva o texto inteiro. Seja breve.`;
+ try{const r=await sample(prompt,{signal:aiCtl.signal,cache:false,onText:({text})=>{const o=$('#aiout');if(o)o.textContent=text}});const o=$('#aiout');if(o)o.textContent=r.text}
+ catch(e){const o=$('#aiout');if(o)o.textContent=e?.code==='rate_limited'?'Muitos pedidos seguidos. Espere um pouco e tente de novo.':e?.code==='not_granted'?'A leitura por IA não foi autorizada.':(e?.name==='AbortError'?'Leitura interrompida.':'Não foi possível ler agora. Tente de novo mais tarde.')}
+}
+async function copy(t){try{await navigator.clipboard.writeText(t);toast('Copiado.')}catch(e){toast('Não foi possível copiar. Selecione o texto e copie manualmente.')}}
+async function save(name,data){try{await dl.save({filename:name,data});toast('Arquivo salvo.')}catch(e){toast('O arquivo não foi salvo.')}}
+const slug=t=>(t||'historia').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^\w]+/g,'-').replace(/^-|-$/g,'').toLowerCase()||'historia';
+
+function create(title,text){const s=blank(title);
+ if(text!=null){s.mode='revisao';const c=newScene(s);c.quem='';c.objetivo='Texto completo';c.layers=['','',text];c.layer=2;c.done=true;s.scenes=[c];s.step=5}
+ S.stories[s.id]=s;cur=s.id;touch();render();scrollTo(0,0)}
+
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,s=st();
+ const I=+b.dataset.i;
+ switch(a){
+ case'home':cur=null;render();scrollTo(0,0);break;
+ case'new':case'revnew':{const box=$('#newbox');box.classList.remove('hide');box.innerHTML=a==='new'?`<label for="nt" style="color:#fff">Título provisório</label><div class="row"><input id="nt" placeholder="Pode mudar depois" style="flex:1;background:#fff;color:#16181d"><button data-a="mk">Criar</button></div>`:`<label for="nt" style="color:#fff">Título</label><input id="nt" style="background:#fff;color:#16181d"><label for="ntx" style="color:#fff">Cole o texto</label><textarea id="ntx" rows="6" style="background:#fff;color:#16181d"></textarea><button data-a="mkrev" style="margin-top:10px">Começar a revisão</button>`;$('#nt').focus();break}
+ case'mk':create($('#nt').value.trim()||'Nova história');break;
+ case'mkrev':{const t=$('#ntx').value;if(!t.trim()){toast('Cole o texto primeiro.');break}create($('#nt').value.trim()||'Texto para revisar',fixDashes(t));break}
+ case'open':cur=b.dataset.id;render();scrollTo(0,0);break;
+ case'del':if(b.dataset.sure){keepUndo();delete S.stories[b.dataset.id];pend.add(b.dataset.id);saveLocal();flush();render();toast('História apagada.',true)}else{b.dataset.sure=1;b.textContent='Toque de novo para apagar'}break;
+ case'undo':if(undoBuf){if(undoBuf.all){S.stories=JSON.parse(undoBuf.all);for(const k in S.stories)pend.add(k)}else{const d=JSON.parse(undoBuf.data);S.stories[d.id]=d;pend.add(d.id)}saveLocal();flush();undoBuf=null;render();$('#toast').classList.add('hide')}break;
+ case'ex1':case'ex2':{const d=JSON.parse(JSON.stringify(a==='ex1'?EX1:EX2));d.id=uid();d.created=d.updated=Date.now();norm(d);d.scenes.forEach(c=>c.id=uid());S.stories[d.id]=d;cur=d.id;touch();render();scrollTo(0,0);break}
+ case'go':go(+b.dataset.s);break;
+ case'next':go(s.step+1);break;
+ case'prev':go(s.step-1);break;
+ case'pick':{const cv=getP(s,b.dataset.b);setP(s,b.dataset.b,cv===b.dataset.v?'':b.dataset.v);touch();const y=scrollY;render();scrollTo(0,y);break}
+ case'addchar':s.chars.push({nome:'',papel:s.chars.length?'Aliado':'Protagonista'});touch();render();break;
+ case'delchar':keepUndo();s.chars.splice(I,1);touch();render();toast('Personagem removido.',true);break;
+ case'addlist':getP(s,b.dataset.l).push({});touch();render();break;
+ case'dellist':keepUndo();getP(s,b.dataset.l).splice(I,1);touch();render();toast('Removido.',true);break;
+ case'addscene':s.scenes.push(newScene(s));touch();render();setTimeout(()=>{const c=document.querySelectorAll('.scene');c[c.length-1]?.scrollIntoView({block:'start'})},0);break;
+ case'delscene':keepUndo();s.scenes.splice(I,1);s.at=Math.min(s.at,Math.max(0,s.scenes.length-1));touch();render();toast('Cena removida.',true);break;
+ case'mv':{const j=I+(+b.dataset.d);[s.scenes[I],s.scenes[j]]=[s.scenes[j],s.scenes[I]];[s.scenes[I].liga,s.scenes[j].liga]=[s.scenes[j].liga,s.scenes[I].liga];touch();const y=scrollY;render();scrollTo(0,y);break}
+ case'scene':s.at=I;touch();render();break;
+ case'layer':{const c=s.scenes[s.at];if(!(c.layers[I]||'').trim()&&I>0&&(c.layers[I-1]||'').trim()){c.layers[I]=c.layers[I-1];toast('Copiei a camada anterior para você construir em cima dela.')}c.layer=I;touch();render();$('#ed')?.focus();break}
+ case'scenedone':{s.scenes[s.at].done=true;if(s.at<s.scenes.length-1){s.at++;touch();render();scrollTo(0,0)}else{touch();go(5)}break}
+ case'ins':case'wrap':{const ed=$('#ed');if(!ed)break;const[x,y]=[ed.selectionStart,ed.selectionEnd];const sel=ed.value.slice(x,y);const ins=a==='ins'?b.dataset.t:'*'+(sel||'pensamento')+'*';ed.setRangeText(ins,x,y,'end');ed.focus();ed.dispatchEvent(new Event('input',{bubbles:true}));break}
+ case'dash':{const ed=$('#ed');if(!ed)break;const v=fixDashes(ed.value);if(v===ed.value){toast('Nenhuma fala com hífen encontrada.');break}ed.select();document.execCommand('insertText',false,v)||(ed.value=v);ed.dispatchEvent(new Event('input',{bubbles:true}));toast('Travessões corrigidos.');break}
+ case'ai':askAI(b.dataset.k);break;
+ case'aistop':aiCtl?.abort();break;
+ case'copy':copy(compile(s,s.sep).replace(/\*([^*\n]+)\*/g,'$1'));break;
+ case'txt':save(slug(s.title)+'.txt',s.title+'\n\n'+compile(s,s.sep));break;
+ case'sep':s.sep=!s.sep;touch();render();break;
+ case'backup':copy(JSON.stringify(S));break;
+ case'backupdl':save('oficina-de-escrita-backup.json',JSON.stringify(S,null,1));break;
+ }});
+document.addEventListener('change',e=>{if(e.target.tagName==='SELECT'&&e.target.dataset.b&&st()){setP(st(),e.target.dataset.b,e.target.value);touch()}});
+function bindImp(){const f=$('#imp');if(f)f.onchange=async()=>{try{const r=JSON.parse(await f.files[0].text());const src=r.stories||(r.id?{[r.id]:r}:null);if(!src)throw 0;let n=0;for(const k in src){S.stories[k]=norm(src[k]);pend.add(k);n++}saveLocal();flush();render();toast(n+' histórias restauradas.')}catch(e){toast('Arquivo não reconhecido.')}}}
+
+/* ---------- examples (the author's own texts) ---------- */
+const EX1={title:'O vazio (exemplo)',step:4,at:0,mode:'novo',
+ idea:{premissa:'Quando bate o carro voltando bêbado para casa, Carlos, que culpa Deus pela morte da esposa e da filha, é levado por um alienígena numa viagem pelo universo, mas a busca por Deus termina num vazio absoluto.',quem:'Carlos, viúvo, bebe para esquecer',quer:'Voltar para casa e, depois, provar que Deus não existe',impede:'O acidente, o alienígena, a própria raiva',risco:'Afundar de vez na bebida e na culpa',mentira:'Deus me abandonou e me castigou',muda:'Entende que nunca esteve sozinho',sentimento:'Um nó na garganta, consolo',final:'Carlos chorando diante do vazio que, afinal, não está vazio',pov:'1a',tempo:'passado'},
+ chars:[{nome:'Carlos',papel:'Protagonista',arq:'O cético',cliche:'O descrente amargo que zomba da fé',subversao:'Ainda guarda o casaco da esposa no banco do carro: não acredita em Deus, mas não consegue soltar o passado',desejo:'Voltar para casa',ferida:'Perdeu a esposa e a filha',voz:'*Eu jurei nunca mais fazer isso.*'},{nome:'O alienígena',papel:'Aliado',arq:'O mentor sábio',cliche:'O invasor que abduz e faz experimentos',subversao:'Fala sem mexer a boca, é gentil e acredita em Deus',desejo:'Levar Carlos até Deus'}],
+ world:{regras:'',fatos:[{fato:'A esposa e a filha de Carlos morreram',como:'O casaco dela no banco do passageiro; ele não consegue tirá-lo de lá',cena:'1'}],pistas:[{plantar:'O casaco da esposa no banco do passageiro',colher:'A esposa morreu, e ele culpa Deus',cp:'1',cc:'9'},{plantar:'',colher:'O alienígena fala da esposa e da filha',cp:'',cc:'10'},{plantar:'A esposa amava olhar o universo',colher:'A viagem pelas estrelas é um presente dela',cp:'8',cc:'8'}]},
+ review:{checks:{}},
+ scenes:[
+ ['Carlos','Voltar para casa depois de uma festa, bêbado','Perde o controle da direção','Sai da pista e bate numa árvore','pior','logo',
+ 'Dirigi rápido. Bêbado. Um carro veio na direção contrária. Virei o volante. Saí da pista. Bati na árvore.',
+ 'Fazia frio naquela noite. O casaco da minha esposa ainda estava no banco do passageiro. Eu não tinha coragem de tirara-lo dali. Voltava para casa depois de encher a cara. Prometi a mim mesmo parar. Dirigia de forma abrupta sem tirar o pé do acelerador. Sem me dar conta do que estava acontecendo, saí da pista, desci a ladeira e bati em uma árvore. Com o impacto senti o sangue escorrer pela testa.',
+ 'O carro tinha dificuldades de seguir em linha reta. As árvores passavam como borrões pela janela. Pisei fundo no acelerador. O som do ronco do motor disputava espaço com a música alta vinda do rádio. *Eu jurei nunca mais fazer isso.*\n\nO cheiro forte de cigarro se misturava ao do álcool. O casaco dela ainda estava no banco do passageiro. *Eu não tenho coragem de tirá-lo de lá.* Com as mãos suadas, eu segurei firme no volante.\n\nUm clarão repentino de luzes fortes que vinham na minha direção cegou a minha visão. O barulho de uma buzina me alertou para o perigo. *Eu saí da pista?*\n\nEm um movimento brusco, virei o volante na tentativa de me desviar do carro à minha frente. Os pneus derraparam para fora do asfalto e, no mesmo instante, não os sentia mais tocando o chão.\n\nO som metálico então rasgou o silêncio da noite. O tronco de uma árvore estraçalhou o para-brisa. Uma força esmagadora pressionou o meu tórax para trás, prendendo-me violentamente ao banco do carro.',true],
+ ['Carlos','Encontrar alguém que o ajude','Está num local deserto, fora da cidade','Tenta pedir ajuda','igual','mas','','Com a visão ainda turva tentei sair do carro e voltar para a pista. Mesmo tonto e cambaleando andei rente a estrada deserta a procura de ajuda. Em certo momento olhei para a mata. Vi a silhueta de alguém por entre as árvores.','',false],
+ ['Carlos','Que alguém passe e o socorra','Um estranho sai da mata','Fica em estado de alerta','pior','logo','','— Olá, tem alguém aí? — Silêncio.\n\nTentei me aproximar.\n\n— Olá, poderia me ajudar? — Tentei uma segunda vez, mas novamente sem respostas.\n\nA sombra se virou em minha direção. Senti um frio na espinha.','',false],
+ ['Carlos','Correr para se salvar do estranho','Tropeça e cai','Fica desacordado','pior','mas','','Corri espantado. Mesmo ofegante e ainda tonto corri para dentro da mata fechada a fim de despistá-lo. No meio do caminho tropecei e cai em um buraco. Minha visão escureceu.','',false],
+ ['Carlos','Sair dali quando acorda','Está preso a uma maca','O alienígena chega e tenta acalmá-lo','igual','logo','','Quando acordei sentia minha cabeça girar. Uma luz forte ofuscava a minha visão. Tentei me mover, então percebi que meus braços e pernas estavam presos no que parecia ser uma maca de hospital.\n\nVi uma sombra se aproximando. Me debatia na maca tentando me soltar.\n\n— Onde estou? Quem é você? O que você vai fazer comigo? — Falava incrédulo. — Eu estou sonhando, isso só pode ser um sonho — Falava tentando me convencer de que nada daquilo era real.\n\n— Calma, esta tudo bem, eu não vou te machucar. — Ele falava de forma calma e amigável sem mesmo mexer a boca.\n\nDe vagar o alienígena me soltou da maca. Eu corri para longe dele. Tateei as paredes frias e metálicas da nave tentava encontrar uma porta, uma janela, uma saída. Sem encontra desisti.\n\n— É real, tudo o que você vê é real e eu posso provar —','',false],
+ ['Carlos','Saber mais sobre o universo','O alienígena diz que tudo vem de Deus','Fica com raiva: para ele, Deus só fez coisas ruins','pior','mas','','Sem fazer nada, sinto a nave mudar de direção. De repente uma janela aparece na lateral da nave, por ela consegui ver exatamente onde estávamos. A imensidão do universo era algo que sempre fascinava minha esposa.\n\nVi uma galáxia vivida e esplendorosa que cintilava no cosmos. Buraco-negro que imperava mostrando toda a sua força e magnitude. Quasar esplendorosos iluminavam a imensidão.\n\n— Isso não é magnifico?! — Perguntou o alien.\n\n— Deus realmente é maravilhoso, não acha?! Se não fosse por ele nada disso existiria.\n\nSenti uma raiva crescendo dentro de mim.\n\n— Deus? É serio que você vem me falar de Deus? Deus nunca me fez nada por mim. Ele tirou tudo o que eu tinha de mais valioso na minha vida. Ele nunca se importou comigo. Se tudo isso é verdade então onde ele esta? — Indaguei furiosamente.','',false],
+ ['Carlos','Ir embora para casa','O alienígena diz que Deus pediu para levá-lo até Ele','Aceita ir','igual','logo','','','',false],
+ ['Carlos','Chegar logo para encontrar Deus','A viagem demora demais','Vê estrelas, supernovas, buracos negros e galáxias','melhor','mas','','Encaro o alienígena. Sem dizer uma só palavra a nave muda de direção mais uma vez.\n\nDurante todo o percurso não falávamos nada. Em certo momento a nave parou. Olhei pela janela mas não vi nada. Era apenas um vazio, não havia planetas, não havia galáxias, não havia nada.','',false],
+ ['Carlos','Falar com Deus','Não há ninguém lá','Ele se gaba por nunca ter acreditado','pior','mas','','— Deus não existe… — Falei ainda tentando processar a informação.\n\n— Então é isso? Deus não existe! Durante todo esse tempo eu acreditei em uma mentira?! — Falei incrédulo com a descoberta.\n\n— É isso! DEUS NÂO EXIS… — Falei me virando para o alien.','',false],
+ ['Carlos','Voltar e contar a todos que Deus não existe','O alienígena diz que Deus sempre esteve em tudo','Ele começa a chorar','melhor','','','Na mesma hora me ajoelhei. Meus olhos lacrimejavam.\n\n— Me desculpa. Me desculpa por ser rude com você. Me desculpa por ter te falado aquelas coisas. Por que você levou a minha esposa? Por que não eu?\n\n— Eu não sou Deus! Deus está em tudo o que você vê. Deus sempre esteve com você, nos momentos felizes e nos momentos tristes. Deus nunca te abandonou. A morte da sua esposa e sua filha nunca foi um castigo. Deus não quer ver ninguém sofrer. Deus é amor. Tudo o que você passou foi pra você vencer, se melhorar e aprender. Deus não punhe ninguém.','',false]
+ ].map(([quem,objetivo,obstaculo,consequencia,saida,liga,l1,l2,l3,done])=>({quem,objetivo,obstaculo,consequencia,saida,liga,layers:[l1,l2,l3],layer:l3?2:l2?1:0,done}))};
+
+const EX2={title:'Loira do banheiro (para revisar)',step:5,at:0,mode:'revisao',
+ idea:{premissa:'Quando um garoto novato e solitário é chamado por três meninos para invocar a Loira do Banheiro, ele aceita para fazer amigos, mas o ritual funciona.',quem:'O narrador, novato tímido',quer:'Fazer amigos na escola nova',impede:'A timidez e a desconfiança de ser alvo de chacota',mentira:'',muda:'',pov:'1a',tempo:'passado'},
+ chars:[],review:{checks:{}},
+ scenes:[{quem:'Narrador',objetivo:'Texto completo',obstaculo:'',consequencia:'',saida:'',liga:'',layer:2,done:true,layers:['','',`O som da campainha anunciava o início do intervalo daquela tarde.
+
+— Bom recreio, turma. — disse a professora, enquanto se preparava para sair da sala.
+
+As mesas e cadeiras se arrastavam pelo piso, produzindo um barulho agudo que parecia rasgar os tímpanos. Entre risadas e conversas, os alunos caminhavam pelo corredor em direção ao pátio para aproveitar o intervalo.
+
+Fazia pouco mais de dois meses que eu havia me mudado para aquela escola. Ela era tão grande que eu ainda me perdia pelos corredores. Minha sala ficava no segundo andar do prédio do ensino fundamental. No caminho para o pátio eu precisava passar em frente ao banheiro masculino.
+
+Nunca fui um garoto muito sociável. Sempre fui muito tímido e, por causa disso, gostava de ficar na minha. Ainda assim, nunca tive dificuldades para fazer novas amizades. Contudo, até aquele momento, ainda não tinha conseguido fazer nenhuma.
+
+Esperei o fluxo de alunos diminuir antes de sair da sala. Com os corredores praticamente vazios, segui em direção ao pátio. Sozinho, desci as escadas e logo avistei um grupo com três garotos em frente aos banheiros. Eles cochichavam sobre algo que eu não conseguia entender. Ao passar, um deles me chamou.
+
+— Ei, bichim! — ele falou, fazendo um gesto com a mão me chamando.
+
+*Quem? Eu?*
+
+Franzi o cenho e olhei para os lados, querendo ter a certeza de que era realmente comigo.
+
+— Vamos invocar a loira do banheiro. Quer ver? — perguntou o menino, que eu nunca vi na vida, com um sorriso malicioso no rosto.
+
+Mesmo sendo novato, já tinha ouvido alguns rumores sobre uma estátua de uma santa que, de vez em quando, se mexia. Esses assuntos me fascinavam.
+
+— Quero sim. — aceitei, mesmo descrente de que aquilo realmente pudesse dar certo.
+
+— Vai você primeiro — ordenou ele.
+
+Respirei fundo e entrei no banheiro. Os outros três vieram logo atrás.
+
+O banheiro não parecia sujo, tinha um cheiro estranho de alvejante misturado com água sanitária. Alguns poucos raios dourados de sol entravam por uma pequena janela que dava para o jardim da escola.
+
+Fiquei parado em frente ao espelho, então, o garoto de óculos entrou em um dos boxes, o baixinho ficou ao lado do interruptor e o garoto ruivo permaneceu diante da porta, e por algum motivo bloqueou a saída.
+
+Sem dizer nada, o garoto de óculos pressionou o botão da descarga. A água desceu lentamente pelo vaso. Ninguém dizia uma só palavra. Permanecemos imóveis, esperando a caixa d'água encher novamente. Quando o som da água cessou, ele apertou a descarga pela segunda vez.
+
+O silêncio voltou a tomar conta do lugar.
+
+Alguns segundos depois, ele pressionou a descarga mais uma vez. O ruído da água agora parecia mais alto do que nas vezes anteriores. Rapidamente, o garoto baixinho estendeu a mão e acionou o interruptor. A luz apagou. Ele acendeu a lâmpada novamente e então a claridade voltou.
+
+O garoto repetiu o processo mais duas vezes, até que, quase ao mesmo tempo, todos os três disseram em voz alta:
+
+— Loira do Banheiro! Loira do Banheiro! Loira do Banheiro!
+
+Ficamos ali, imóveis, esperamos algo acontecer.
+
+Reparei que o brilho amarelado da lâmpada se misturava com os raios de sol dando um ar de mistério nostálgico ao ambiente.
+
+Naquele momento, era como se o tempo estivesse parado.
+
+Nem um de nós expressava alguma reação, até que o garoto baixinho soltou uma risada de nervoso.
+
+Sem nem uma resposta, olhei para o menino de cabelo ruivo e percebi que o seu semblante de empolgação se desfazia aos poucos.
+
+— É isso. — disse o garoto ruivo, dando um passo para trás. — Nós tentamos.
+
+Conformados, caminhamos em direção à saída. Já estávamos prestes a irmos embora, quando um grito abafado ecoou pelo banheiro.
+
+O som pareceu morrer na garganta, como se tivesse sido engolido.
+
+Me virei assustado para ver o que havia acontecido.
+
+— O que foi, Miguel? — perguntou o garoto baixinho.
+
+Já estava acostumado a ser motivo de chacota na minha antiga escola, por isso, eu tinha quase certeza de que tudo aquilo não se passava de uma grande armação.
+
+Miguel permanecia imóvel com os olhos arregalados e fixos na direção do espelho. Devagar, acompanhei seu olhar.
+
+Meu sangue gelou. Atrás de nós, refletida no espelho, havia o rosto de uma mulher, coberto por um véu velho e amarelado.
+
+A maquiagem escorrida manchava a pele pálida, como se tivesse chorado até borrar. Pelo canto da boca, um fio de sangue descia lentamente até o pescoço.
+
+Porém, nesse momento, percebi que aquele era apenas metade de seu rosto.
+
+A outra metade não possuía pele, músculos ou órgãos. Tinha apenas o esqueleto esbranquiçado, perfeitamente alinhado ao lado da parte ainda humana.
+
+Mesmo assim, ela ainda parecia viva.
+
+Seu peito se movia quase como se conseguisse respirar. Era possível sentir o seu coração pulsando dentro daquele corpo mutilado.
+
+Seu único olho se movia à nossa procura.
+
+Desesperados com a aparição da criatura, gritamos e sem pensar duas vezes corremos para bem longe dali.
+
+Até hoje não saberia explicar o que de fato aconteceu naquele dia, porém, após o ocorrido, nunca mais encontrei com aqueles garotos na escola.`]}]};
+
+window.claude?.hot?.snapshot?.(()=>({cur}));
+const start=d=>{if(d&&d.cur&&S.stories[d.cur])cur=d.cur;for(const k in S.stories)norm(S.stories[k]);render()};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+(async()=>{try{dl=await claude.use('downloads');if(dl)showDl()}catch(e){}})();
+}
+</script>
+</body>
+</html>

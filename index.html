@@ -5,31 +5,32 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Escolha a oficina</title>
 <style>
-  :root{--bg:#f6f4ef;--panel:#fff;--ink:#1d1b18;--muted:#6b665d;--line:#e6e1d6;--accent:#d9534f;--azul:#3b74e0}
+  :root{--bg:#f6f4ef;--panel:#fff;--ink:#1d1b18;--muted:#6b665d;--line:#e6e1d6;--accent:#d9534f;--azul:#3b74e0;--verde:#2e9a63}
   @media (prefers-color-scheme:dark){:root{--bg:#171614;--panel:#211f1c;--ink:#f1ede4;--muted:#a59f93;--line:#34312b}}
   *{box-sizing:border-box}
   body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;
     background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:24px}
-  main{width:100%;max-width:760px}
+  main{width:100%;max-width:1000px}
   h1{font-size:clamp(1.6rem,4vw,2.2rem);margin:0 0 6px}
   p.sub{color:var(--muted);margin:0 0 28px}
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
   a.card{display:block;text-decoration:none;color:inherit;background:var(--panel);border:1px solid var(--line);
     border-radius:16px;padding:24px;transition:transform .15s,box-shadow .15s,border-color .15s}
   a.card:hover,a.card:focus-visible{transform:translateY(-3px);box-shadow:0 8px 24px rgba(0,0,0,.08);outline:none}
   a.card.romance:hover,a.card.romance:focus-visible{border-color:var(--accent)}
   a.card.roteiro:hover,a.card.roteiro:focus-visible{border-color:var(--azul)}
+  a.card.escrita:hover,a.card.escrita:focus-visible{border-color:var(--verde)}
   .icon{font-size:2rem;margin-bottom:10px}
   h2{margin:0 0 8px;font-size:1.25rem}
   .card p{margin:0 0 16px;color:var(--muted);line-height:1.45}
   .go{font-weight:600}
-  .romance .go{color:var(--accent)} .roteiro .go{color:var(--azul)}
+  .romance .go{color:var(--accent)} .roteiro .go{color:var(--azul)} .escrita .go{color:var(--verde)}
 </style>
 </head>
 <body>
 <main>
   <h1>Qual oficina você quer abrir?</h1>
-  <p class="sub">Escolha uma das duas ferramentas abaixo.</p>
+  <p class="sub">Escolha uma das três ferramentas abaixo.</p>
   <div class="grid">
     <a class="card romance" href="oficina-do-romance.html">
       <div class="icon">📖</div>
@@ -41,6 +42,12 @@
       <div class="icon">🎬</div>
       <h2>Oficina de roteiro</h2>
       <p>Programa de 31 dias para desenvolver e escrever o seu roteiro.</p>
+      <span class="go">Abrir →</span>
+    </a>
+    <a class="card escrita" href="oficina-de-escrita.html">
+      <div class="icon">✍️</div>
+      <h2>Oficina de escrita</h2>
+      <p>Sete passos guiados para escrever contos e histórias curtas, da ideia ao texto final revisado.</p>
       <span class="go">Abrir →</span>
     </a>
   </div>
